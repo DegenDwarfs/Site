@@ -1,0 +1,52 @@
+{
+  "name": "demo",
+  "version": "1.0.0",
+  "description": "Demonstration wep app",
+  "main": "index.tsx",
+  "scripts": {
+    "dev": "webpack serve --hot --open --config webpack.dev.config.js --progress",
+    "prod": "webpack b --config webpack.build.config.js  --progress",
+    "help": "webpack --help"
+  },
+  "author": "Joseph Freer",
+  "license": "ISC",
+  "dependencies": {
+    "@types/react-dom": "^17.0.8",
+    "@types/react-transition-group": "^4.4.1",
+    "assert": "^2.0.0",
+    "clean-webpack-plugin": "^3.0.0",
+    "csstype": "^3.0.8",
+    "http": "^0.0.1-security",
+    "lodash": "4.17.21",
+    "node-sass": "6.0.0",
+    "process": "^0.11.10",
+    "react": "17.0.2",
+    "react-dom": "17.0.2",
+    "react-image-gallery": "^1.2.7",
+    "react-redux": "7.2.4",
+    "react-router-dom": "5.2.0",
+    "react-tabs": "3.2.2",
+    "react-transition-group": "^4.4.2",
+    "redux": "4.1.0",
+    "save": "2.4.0",
+    "stream": "^0.0.2",
+    "web3": "1.6.1"
+  },
+  "devDependencies": {
+    "@types/react-image-gallery": "^1.0.5",
+    "css-loader": "5.2.6",
+    "file-loader": "6.2.0",
+    "html-webpack-plugin": "5.3.1",
+    "node-polyfill-webpack-plugin": "^1.1.4",
+    "sass": "1.35.1",
+    "sass-loader": "12.1.0",
+    "stream-http": "^3.2.0",
+    "style-loader": "2.0.0",
+    "ts-loader": "9.2.3",
+    "typescript": "4.3.4",
+    "url-loader": "4.1.1",
+    "webpack": "5.39.1",
+    "webpack-cli": "4.9.0",
+    "webpack-dev-server": "3.11.2"
+  }
+}
