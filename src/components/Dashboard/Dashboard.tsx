@@ -2,6 +2,9 @@
 import { Fragment } from 'react'
 import ImageGallery from 'react-image-gallery'
 
+const TWITTER_URL = "https://twitter.com/DegenDwarfs";
+const DISCORD_URL = "https://discord.gg/JpKPhVN5Bk";
+
 interface Props {
     NFT:Function,
     account: string,
@@ -141,13 +144,13 @@ class Dashboard extends React.Component<Props, State> {
         return (
             <div className="body">
                 <div className="header">
-                    {/* <label onClick={() => this.setUser()}>{this.state.user} </label>
-          <label className="StackCount">{this.state.Stacks}</label> */}
-                    {/*<img src="./assets\Attributes\Socials.webp" className="social_Links" useMap="#Map" />*/}
-                    {/*<map name="Map">*/}
-                    {/*    <area shape="rect" coords="35,0,140,130" href="https://twitter.com/DegenDwarfs" target="_blank"/>*/}
-                    {/*    <area shape="rect" coords="140, 0, 250, 250" href="https://discord.gg/JpKPhVN5Bk" target="_blank"/>*/}
-                    {/*</map>*/}
+                    {/* <label onClick={() => this.setUser()}>{this.state.user} </label> */}
+            {/* <label className="StackCount">{this.state.Stacks}</label> */}
+                    <img src="./assets\Attributes\Socials.webp" className="social_Links" useMap="#Map" />
+                    <map name="Map">
+                        <area shape="rect" coords="35,0,140,130" href={TWITTER_URL} target="_blank"/>
+                        <area shape="rect" coords="140, 0, 250, 250" href={DISCORD_URL} target="_blank"/>
+                    </map>
                 </div>
 
                 {/*<div className="flameBlocks">*/}

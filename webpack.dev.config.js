@@ -12,6 +12,9 @@ module.exports = {
     __filename: false,
     __dirname: false,
   },
+  devServer: {
+    port: 6969
+  },
   target: "web",
     devtool: 'inline-source-map',
     module: {
