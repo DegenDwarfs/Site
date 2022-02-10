@@ -1,0 +1,29 @@
+.light {
+  --text-color: #{ $colorBlack };
+  --body-background-color: #{ $colorLightGray };
+  --body-background-color-two: #{ darken($colorLightGray, 15) };
+
+  --border-color: #{ $colorWhite };
+  --input-color: #{ $colorLightGray };
+
+  .crypto-symbol {
+    filter: invert(0%) sepia(0%) saturate(0%) hue-rotate(0deg) brightness(0%) contrast(100%);
+  }
+}
+
+.dark {
+  --text-color: #{ $colorLightGray };
+  --body-background-color: #{ $colorBlack };
+  --body-background-color-two: #{ lighten($colorBlack, 15) };
+
+  --border-color: #{ $colorBlack };
+  --input-color: #{ $colorLightGray };
+
+  .nftkey-logo-img {
+    filter: invert(1);
+  }
+
+  // .crypto-symbol {
+  //   // defaults to white
+  // }
+}

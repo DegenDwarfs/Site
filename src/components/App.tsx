@@ -1,35 +1,34 @@
-import * as React from 'react'
-import { Fragment } from 'react'
+import React from "react";
+import {
+  BrowserRouter as Router,
+  Route,
+  Redirect,
+  Switch
+} from "react-router-dom";
+import { GlobalHeader } from "./pages/GlobalHeader";
+import { Team } from "./pages/Team";
+import { Background } from "./pages/Mint";
+import { DappContextProvider } from "../contexts/DappContext";
+import { webpagePath } from "../common/configs";
 
-import '../styles/main.scss'
-
-import Main from './Main'
-
-interface Props {
+export function App(): React.ReactElement {
+  return(
+    <Router basename={webpagePath}>
+      <DappContextProvider>
+        <Switch>
+          <Route exact path={"/mint"}>
+            <GlobalHeader />
+            <Background />
+          </Route>
+          <Route exact path={"/team"}>
+            <GlobalHeader />
+            <Team />
+          </Route>
+          <Route exact path={"/"}>
+            <Redirect to={"/mint"}/>
+          </Route>
+        </Switch>
+      </DappContextProvider>
+    </Router>
+  )
 }
-
-interface State {
-  
-
-}
-
-class App extends React.Component<Props, State> {
-  constructor(props: any) {
-    super(props)
-    this.state = {
-      
-    }
-  }  
-
-  render() {   
-
-    return (
-      <Fragment >
-        <div className="all">
-          < Main />
-        </div>
-      </Fragment>
-    )
-  }
-}
-export default App

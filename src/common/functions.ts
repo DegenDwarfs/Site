@@ -1,0 +1,15 @@
+
+export function soundTrigger(audioFile: string): Promise<void> {
+  const audioObject = new Audio();
+  const sourceObject = document.createElement("source");
+  sourceObject.type = "audio/mpeg";
+  sourceObject.src = audioFile;
+  audioObject.appendChild(sourceObject);
+  audioObject.volume = 0.5;
+  return audioObject.play();
+}
+
+export function randNumber(max: number): number {
+  const min = 1;
+  return Math.floor(Math.random() * (max - min + 1) + min);
+}
