@@ -21,7 +21,7 @@
     height: 5vh;
     background-size: 100vh;
     width: 100%;
-    position: relative;
+    position: absolute;
     background-image: url("../../resources/images/stalactites.png");
     background-repeat: repeat-x;
   }
@@ -33,12 +33,27 @@
     width: 16vw;
   }
 
-  .hanging-board-img {
+  .navigation-links {
+    display: flex;
+  }
+
+  .navigation-button-wrapper{
+    width: 8vw;
     position: absolute;
     left: 20%;
-    bottom: 75%;
-    width: 8vw;
     transform: translate( -50%, 0);
+
+    img {
+      width: 100%;
+    }
+
+    .navigation-text {
+      position: absolute;
+      width: 100%;
+      bottom: 20%;
+      display: flex;
+      justify-content: center;
+    }
 
     &.roadmap {
       left: 40%;

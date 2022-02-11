@@ -3,12 +3,12 @@
 
   img.story-img {
     position: absolute;
-    object-fit: fill;
-    width: 100%;
+    // object-fit: fill;
+    // width: 90%;
     left: 50%;
-    background-size: 50%;
+    // background-size: 50%;
     background-repeat: no-repeat;
-    height: 100vh;
+    height: 85vh;
     transform: translate(-50%, 0);
   }
 }

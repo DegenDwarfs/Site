@@ -11,6 +11,7 @@ import iBirds from "../../resources/images/Team/Birds.png";
 import iKoala from "../../resources/images/Team/Koala.png";
 import iSenzor from "../../resources/images/Team/Senzor.png";
 import iUns3r from "../../resources/images/Team/Uns3r.png";
+import { SectionHeader } from "../composites/SectionHeader";
 
 const teammates: iMate[] = [
   {
@@ -51,9 +52,7 @@ export class Team extends React.Component {
   render(): React.ReactElement {
     return(
       <div className="team-wrapper">
-        <div className="team-header">
-          The Team
-        </div>
+        <SectionHeader name={"The Team"}/>
         <div className="members">
           <div className="main">
             { teammates.map( (mate, idx) => <Teammate key={idx} mate={mate} /> )}

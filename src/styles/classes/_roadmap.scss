@@ -4,17 +4,6 @@
   padding: 2rem;
 }
 
-.roadmap-header {
-  color: var(--text-color-two);
-  display: flex;
-  justify-content: center;
-  font-size: 15rem;
-}
-
-.flair-img.right {
-  transform: scaleX(-1);
-}
-
 .roadmap-phase-wrapper {
   display: flex;
   width: 100%;
@@ -24,13 +13,13 @@
     position: relative;
     padding-left: 3rem;
     padding-right: 3rem;
-    font-size: 6rem;
+    font-size: 4rem;
     color: var(--text-color-two);
   }
 
   .phase-container {
     position: relative;
-    width: 40vw;
+    width: 30vw;
     height: auto;
 
     img {
@@ -59,7 +48,7 @@
   &:nth-child(even) {
     .phase-container,
     .phase-header {
-      left: 25vh;
+      left: 30vh;
     }
   }
 
@@ -68,7 +57,7 @@
     .phase-header {
       // left: 75vh;
       margin-left: auto;
-      right: 25vh;
+      right: 30vh;
     }
   }
   

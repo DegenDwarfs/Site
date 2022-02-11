@@ -1,6 +1,7 @@
 import React from "react";
 import flair from "../../resources/images/roadmap_flair.png";
 import { PhaseProps, RoadmapPhase } from "../composites/RoadmapPhase";
+import { SectionHeader } from "../composites/SectionHeader";
 
 const phases: PhaseProps[] = [ 
   {
@@ -38,23 +39,7 @@ const phases: PhaseProps[] = [
 export function Roadmap(): React.ReactElement {
   return(
     <div className="roadmap-wrapper">
-      <div className="header-wrapper">
-        <img
-            className="flair-img left"
-            id="flair-img"
-            alt="flair-img"
-            src={flair}
-          />
-        <div className="roadmap-header">
-          Roadmap
-        </div>
-        <img
-            className="flair-img right"
-            id="flair-img"
-            alt="flair-img"
-            src={flair}
-        />
-      </div>
+      <SectionHeader name={"Roadmap"}/>
       { phases.map( (phase, idx) => <RoadmapPhase key={idx} { ...phase }/> )}
     </div>
   )

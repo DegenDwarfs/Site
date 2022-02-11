@@ -121,3 +121,20 @@
   margin-top: auto;
   margin-bottom: auto;
 }
+
+.header-text {
+  color: var(--text-color-two);
+  display: flex;
+  justify-content: center;
+  font-size: 5rem;
+}
+
+.flair-img {
+  height: 9vh;
+  margin-top: auto;
+  margin-bottom: auto;
+}
+
+.flair-img.right {
+  transform: scaleX(-1);
+}
