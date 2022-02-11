@@ -3,12 +3,12 @@ import headerIcon from "../resources/logos/degen-dwarfs.png";
 
 export const GITBOOK_URL  = "https://twistedtech.gitbook.io/bubonic-bastards/";
 export const TWITTER_URL = "https://twitter.com/DegenDwarfs";
-export const DISCORD_URL = "https://discord.gg/fY7QE43VYM";
+export const DISCORD_URL = "https://discord.gg/zGbXehFWAZ";
 
 import MARKETPLACE_LOGO from "../resources/logos/gitbook.svg";
 export const MARKETPLACE_URL = "https://nftkey.app/ftm";
 
-import CRYPTO_CURRENCY_SYMBOL from "../resources/logos/gitbook.svg";
+import CRYPTO_CURRENCY_SYMBOL from "../resources/logos/eth-logo.svg";
 
 // TODO: lump these into an object/map so I can easily swap between FTM/Localhost/etc.
 export const CRYPTO_CURRENCY_NAME = "Ethereum";

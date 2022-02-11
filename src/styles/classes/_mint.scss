@@ -11,6 +11,47 @@
     height: 92vh;
     transform: translate(-50%, 0);
   }
+
+  // .stalactites-img {
+  //   position: relative;
+  //   width: 100%;
+  // }
+
+  .stalactites-img {
+    height: 5vh;
+    background-size: 100vh;
+    width: 100%;
+    position: relative;
+    background-image: url("../../resources/images/stalactites.png");
+    background-repeat: repeat-x;
+  }
+
+  .mint-door-img {
+    position: absolute;
+    left: 44%;
+    bottom: 18%;
+    width: 16vw;
+  }
+
+  .hanging-board-img {
+    position: absolute;
+    left: 20%;
+    bottom: 75%;
+    width: 8vw;
+    transform: translate( -50%, 0);
+
+    &.roadmap {
+      left: 40%;
+    }
+
+    &.team {
+      left: 60%;
+    }
+
+    &.dwarfs {
+      left: 80%;
+    }
+  }
 }
 
 .modal.overlay.mint-form {

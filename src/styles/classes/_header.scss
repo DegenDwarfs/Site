@@ -52,8 +52,10 @@
 }
 
 .header-thumbnail-gif {
-  z-index: var(--z-abs-bottom);
-  height: 8vh;
+  padding-top: 1rem;
+  position: relative;
+  z-index: var(--z-abs-top);
+  height: 15vh;
 
   @media (max-width: $mediumScreen) {
     display: none;

@@ -3,6 +3,7 @@
 // https://stackoverflow.com/questions/56782452/how-to-fix-module-not-found-for-audio-files-using-file-loader-images-css-an
 declare module '*.mp3'; 
 declare module '*.flac';
+declare module '*.png';
 
 // https://ethereum.stackexchange.com/questions/94439/trying-to-use-window-ethereum-request-in-typescript-errors-out-with-property-re
 // eslint-disable-next-line no-unused-vars
