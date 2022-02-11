@@ -1,15 +1,19 @@
-.about-page {
-  width: 100%;
-  display: flex;
+.story-wrapper {
+  height: 100vh;
+
+  img.story-img {
+    position: absolute;
+    object-fit: fill;
+    width: 100%;
+    left: 50%;
+    background-size: 50%;
+    background-repeat: no-repeat;
+    height: 100vh;
+    transform: translate(-50%, 0);
+  }
 }
 
-.video-wrapper {
-  display: flex;
-  flex-basis: 70%;
-  justify-content: center;
-}
-
-.about-content {
+.story-content {
   display: flex;
   flex-basis: 30%;
   align-content: center;
@@ -51,10 +55,4 @@
   padding-bottom: 1vh;
   font-size: 5vh;
   color: var(--accent-color-one);
-}
-
-.paintswap-svg img {
-  height: 5vh;
-  width: 5vh;
-  padding-top: 2.5rem;
 }
