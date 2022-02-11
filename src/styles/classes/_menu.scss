@@ -8,7 +8,7 @@
   height: 100vh; // would need adjusted if using nav-menu on regular webpage
   width: 35vw;  // would need adjusted if using nav-menu on regular webpage
   position: fixed;
-  background-image: url("../../resources/images/BUBO/background.png");
+  background-color: $colorGrey;
   z-index: var(--z-high-sup);
   padding-top: 10vh;
   flex-direction: column;
@@ -31,11 +31,11 @@
 .menu-link {
   padding: 0 2rem;
   font-size: 2rem;
-  color: $colorPumpkinOrange;
+  color: var(--link-color);
   text-decoration: none;
 
   :hover {
-    color: $colorPurple;
+    color: var(--text-color);
     cursor: pointer;
   }
 }

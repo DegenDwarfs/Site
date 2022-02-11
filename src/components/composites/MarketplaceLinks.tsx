@@ -1,5 +1,5 @@
 import React from "react";
-import { PAINTSWAP_URL, PAINTSWAP_LOGO, NFTKEY_URL, NFTKEY_LOGO } from "../../common/constants";
+import { MARKETPLACE_LOGO, MARKETPLACE_URL } from "../../common/constants";
 
 export function MarketplaceLinks(): React.ReactElement {
   return (
@@ -9,26 +9,14 @@ export function MarketplaceLinks(): React.ReactElement {
       </div>
       <div className="marketplace-links-wrapper">
         <a 
-          className="paintswap-logo-anchor"
+          className="marketplace-logo-anchor"
           rel="noopener noreferrer"
           target="_blank"
-          href={PAINTSWAP_URL}
+          href={ MARKETPLACE_URL }
         >
           <img 
-            className="paintswap-logo-img"
-            src={PAINTSWAP_LOGO} 
-            alt="Marketplace Logo"
-          />
-        </a>
-        <a 
-          className="nftkey-logo-anchor"
-          rel="noopener noreferrer"
-          target="_blank"
-          href={NFTKEY_URL}
-        >
-          <img 
-            className="nftkey-logo-img"
-            src={NFTKEY_LOGO} 
+            className="marketplace-logo-img"
+            src={MARKETPLACE_LOGO} 
             alt="Marketplace Logo"
           />
         </a>

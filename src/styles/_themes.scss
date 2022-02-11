@@ -1,29 +1,13 @@
-.light {
-  --text-color: #{ $colorBlack };
-  --body-background-color: #{ $colorLightGray };
-  --body-background-color-two: #{ darken($colorLightGray, 15) };
-
-  --border-color: #{ $colorWhite };
-  --input-color: #{ $colorLightGray };
-
-  .crypto-symbol {
-    filter: invert(0%) sepia(0%) saturate(0%) hue-rotate(0deg) brightness(0%) contrast(100%);
-  }
-}
-
-.dark {
-  --text-color: #{ $colorLightGray };
+.degen-dwarfs {
+  --text-color: #{ $colorYellow };
   --body-background-color: #{ $colorBlack };
-  --body-background-color-two: #{ lighten($colorBlack, 15) };
+  --body-background-color-two: #{ darken($colorGrey, 15) };
 
-  --border-color: #{ $colorBlack };
-  --input-color: #{ $colorLightGray };
+  --border-color: #{ $colorBrown };
+  --input-color: #{ $colorGrey };
 
-  .nftkey-logo-img {
-    filter: invert(1);
-  }
-
+  --link-color: #{ $colorGold };
   // .crypto-symbol {
-  //   // defaults to white
+  //   filter: invert(0%) sepia(0%) saturate(0%) hue-rotate(0deg) brightness(0%) contrast(100%);
   // }
 }

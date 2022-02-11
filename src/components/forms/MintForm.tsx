@@ -8,7 +8,6 @@ import {
   MINT_QUANTITY_MAX,
   CRYPTO_CURRENCY_SYMBOL
 } from "../../common/constants";
-import { randomDisappointment } from "../../common/functions";
 
 export function MintForm(): React.ReactElement {
   const { 
@@ -28,7 +27,6 @@ export function MintForm(): React.ReactElement {
   }
 
   function onCancel(): void {
-    randomDisappointment();
     setMintQuantity(0);
     setMintSubmit(false, false);
   }

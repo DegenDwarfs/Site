@@ -1,3 +1,4 @@
+import { IconProp } from "@fortawesome/fontawesome-svg-core";
 import { faTwitter } from "@fortawesome/free-brands-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import React from "react";
@@ -21,7 +22,7 @@ export function Teammate({mate}: {mate: iMate}): React.ReactElement {
         rel="noopener noreferrer"
         href={`https://twitter.com/${mate.twitter}`}
       >
-        <FontAwesomeIcon icon={faTwitter} />
+        <FontAwesomeIcon icon={faTwitter as IconProp} />
         {mate.twitter}
         </a>
       </div>

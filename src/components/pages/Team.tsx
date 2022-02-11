@@ -1,18 +1,10 @@
 import React from "react";
 import { iMate, Teammate } from "../composites/Teammate";
 
-import Atarev from "../../resources/images/Team/Atarev.png";
-import Stinky from "../../resources/images/Team/Stinky.png";
-import DreadPirateDB from "../../resources/images/Team/Dread_Pirate_Drool_Beard.png";
+import Stinky from "../../resources/images/Team/Stinky.gif";
+import DreadPirateDB from "../../resources/images/Team/DreadPirateDroolBeard.png";
 import { Socials } from "../composites/Socials";
 import { Footer } from "../composites/Footer";
-
-const atarev: iMate = { 
-  image: Atarev, 
-  title: "Atarev", 
-  twitter: "atarevcrypto",
-  description: "IT Department, \nMusic, \n& Content Creator"
-};
 
 const stinky: iMate = { 
   image: Stinky, 
@@ -36,7 +28,6 @@ export class Team extends React.Component {
       <div className="team-page">
         <div className="members">
           <div className="main">
-            <Teammate mate={atarev} />
             <Teammate mate={stinky} />
             <Teammate mate={dreadPirateDB} />
           </div>

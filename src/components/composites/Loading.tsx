@@ -1,5 +1,5 @@
 import React from "react";
-import token from "../../resources/images/BUBO/BLOOD.png";
+import token from "../../resources/logos/degen-dwarfs.png";
 
 export function Loading(): React.ReactElement {
   return (

@@ -2,9 +2,9 @@
 // when you get that error that makes no sense.
 export const urlBase = new URL("https://www.degendwarfs.io/");
 
-export const webpagePath = "/";
+// export const webpagePath = "/";
 
-export const urlWebpage = new URL(`${webpagePath}/`, urlBase);
+// export const urlWebpage = new URL(`${webpagePath}/`, urlBase);
 
 import contractAddress from "../contracts/contract-address.json";
 export { contractAddress };

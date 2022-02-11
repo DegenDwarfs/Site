@@ -1,5 +1,4 @@
 import React from "react";
-import { PAINTSWAP_URL, PAINTSWAP_LOGO } from "../../common/constants";
 import { DappContext } from "../../contexts/DappContext";
 import { Socials } from "../composites/Socials";
 // import Countdown from "./Countdown";
@@ -36,17 +35,6 @@ export function About(): React.ReactElement {
         <div className="social-media-wrapper">
           <div className="social-media-title"> Join us. If you dare...</div>
           <Socials />
-          <a 
-            className="paintswap-svg"
-            rel="noopener noreferrer"
-            target="_blank"
-            href={PAINTSWAP_URL}
-          >
-            <img 
-              src={PAINTSWAP_LOGO} 
-              alt="Paintswap Logo"
-            />
-          </a>
         </div>
       </div>
     </div>

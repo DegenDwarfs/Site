@@ -2,7 +2,7 @@
   "name": "degen-dwarfs",
   "version": "0.1.0",
   "private": true,
-  "homepage": "https://degendwarfs.io",
+  "homepage": "/",
   "scripts": {
     "start": "react-scripts start",
     "build:old": "react-scripts build",

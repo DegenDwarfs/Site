@@ -1,15 +1,12 @@
-import headerIcon from "../resources/images/logos/degen-dwarfs.png";
+// import headerIcon from "../resources/images/logos/degen-dwarfs.png";
+import headerIcon from "../resources/logos/degen-dwarfs.png";
 
-import PAINTSWAP_LOGO from "../resources/logos/paintswap.svg";
-export const PAINTSWAP_URL = "https://paintswap.finance/marketplace/collections/0x9b1372e4a65d914d670f061913ad746250533b49";
+export const GITBOOK_URL  = "https://twistedtech.gitbook.io/bubonic-bastards/";
 
-import NFTKEY_LOGO from "../resources/logos/nftkey_logo.svg";
-export const NFTKEY_URL = "https://nftkey.app/collections/bubonicbastards/";
+import MARKETPLACE_LOGO from "../resources/logos/gitbook.svg";
+export const MARKETPLACE_URL = "https://nftkey.app/ftm";
 
-// import MARKETPLACE_LOGO from "../resources/logos/nftkey.svg";
-// export const NFT_MARKETPLACE_URL = "https://nftkey.app/ftm";
-
-import CRYPTO_CURRENCY_SYMBOL from "../resources/logos/ftm-logo.svg";
+import CRYPTO_CURRENCY_SYMBOL from "../resources/logos/gitbook.svg";
 
 // TODO: lump these into an object/map so I can easily swap between FTM/Localhost/etc.
 export const CRYPTO_CURRENCY_NAME = "Ethereum";
@@ -40,8 +37,7 @@ export function getMintCountDownMessage(isMintLive: boolean, startTime: Date | u
 export { 
   CRYPTO_CURRENCY_SYMBOL,
   headerIcon,
-  PAINTSWAP_LOGO,
-  NFTKEY_LOGO
+  MARKETPLACE_LOGO,
 };
 
 /* --------- PERMANENT CONSTANTS  --------- */
