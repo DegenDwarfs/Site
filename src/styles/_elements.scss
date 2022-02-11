@@ -24,3 +24,13 @@ input {
 input[type="number"]::-webkit-inner-spin-button {
   opacity: 1;
 }
+
+// TODO: resolve why an iframe is appearing on re-render during dev
+// confirm this only happens in dev
+iframe {
+  visibility: hidden;
+}
+
+ul {
+  list-style-position: outside;
+}

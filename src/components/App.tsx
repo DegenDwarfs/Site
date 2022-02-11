@@ -22,6 +22,7 @@ export function App(): React.ReactElement {
             <Mint />
             <Story />
             <Roadmap />
+            <Team />
           {/* </Route> */}
           {/* <Route exact path={"/team"}>
             <GlobalHeader />

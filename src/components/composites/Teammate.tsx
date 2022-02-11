@@ -1,13 +1,13 @@
-import { IconProp } from "@fortawesome/fontawesome-svg-core";
-import { faTwitter } from "@fortawesome/free-brands-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+// import { IconProp } from "@fortawesome/fontawesome-svg-core";
+// import { faTwitter } from "@fortawesome/free-brands-svg-icons";
+// import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import React from "react";
 
 export interface iMate {
   image: string;
   title: string | JSX.Element; 
-  twitter: string;
-  description: string; 
+  // twitter: string;
+  // description: string; 
 }
 
 export function Teammate({mate}: {mate: iMate}): React.ReactElement {
@@ -16,7 +16,7 @@ export function Teammate({mate}: {mate: iMate}): React.ReactElement {
       <div className="title">
         {mate.title}
       </div>
-      <div className="twitter">
+      {/* <div className="twitter">
       <a
         target="_blank"
         rel="noopener noreferrer"
@@ -25,15 +25,15 @@ export function Teammate({mate}: {mate: iMate}): React.ReactElement {
         <FontAwesomeIcon icon={faTwitter as IconProp} />
         {mate.twitter}
         </a>
-      </div>
+      </div> */}
       <img 
         className={"image"}
         src= {mate.image}
         alt={mate.image.toString()}
       />
-      <div className="description">
+      {/* <div className="description">
         {mate.description}
-      </div>
+      </div> */}
     </div>
   );
 }

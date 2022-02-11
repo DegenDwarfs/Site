@@ -1,7 +1,8 @@
 import React from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faDiscord, faFacebook, faTwitter } from "@fortawesome/free-brands-svg-icons";
+import { faDiscord, faTwitter } from "@fortawesome/free-brands-svg-icons";
 import { IconProp } from "@fortawesome/fontawesome-svg-core";
+import { DISCORD_URL, TWITTER_URL } from "../../common/constants";
 
 export function Socials(): React.ReactElement {
   return(
@@ -9,23 +10,16 @@ export function Socials(): React.ReactElement {
       <a 
         target="_blank"
         rel="noopener noreferrer"
-        href="https://twitter.com/twistedtechnfts"
+        href={ TWITTER_URL }
       >
         <FontAwesomeIcon icon={faTwitter as IconProp} />
       </a>
       <a
         target="_blank"
         rel="noopener noreferrer"
-        href="https://discord.gg/fY7QE43VYM"
+        href={ DISCORD_URL }
       >
         <FontAwesomeIcon icon={faDiscord as IconProp} />
-      </a>
-      <a
-        target="_blank"
-        rel="noopener noreferrer"
-        href="https://www.gocomics.com/liz-climo-cartoons/2018/09/28"
-      >
-        <FontAwesomeIcon icon={faFacebook as IconProp} />
       </a>
     </div>
   )

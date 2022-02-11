@@ -1,14 +1,21 @@
-.team-page {
+.team-wrapper {
   position: relative;
   margin-top: 1rem;
+
+  .team-header {
+    color: var(--text-color-two);
+    font-size: 15rem;
+    display: flex;
+    justify-content: center;
+  }
 
   .members {
     display: flex;
     flex-flow: row wrap;
     height: 82vh;
-    overflow: scroll;
-    overflow-y: auto;
-    overflow-x: hidden;
+    // overflow: scroll;
+    // overflow-y: auto;
+    // overflow-x: hidden;
 
     .main,
     .support {
@@ -19,19 +26,18 @@
       justify-content: space-evenly;
 
       .teammate {
-        border: gray;
-        border-style: solid;
-        border-radius: 3rem;
+        // border: gray;
+        // border-style: solid;
+        // border-radius: 3rem;
         display: grid;
         place-items: center;
         text-align: center;
-        grid-template-rows: 10rem 5rem 25rem 10rem;
+        // grid-template-rows: 10rem 5rem 25rem 10rem;
+        grid-template-rows: 25rem 10rem;
         grid-template-columns: 25rem;
         grid-template-areas:
-          "title"
-          "twitter"
           "image"
-          "description";
+          "title";
         color: var(--text-color);
         margin: 1rem;
 
@@ -50,11 +56,11 @@
           font-size: 4rem;
           font-family: var(--accent-font);
           color: var(--accent-color-one);
-          text-shadow:
-            -1px -1px 3px var(--text-color),
-            1px -1px 3px var(--text-color),
-            -1px 1px 3px var(--text-color),
-            1px 1px 3px var(--text-color);
+          // text-shadow:
+          //   -1px -1px 3px var(--text-color),
+          //   1px -1px 3px var(--text-color),
+          //   -1px 1px 3px var(--text-color),
+          //   1px 1px 3px var(--text-color);
 
           .title-super {
             font-size: 2rem;

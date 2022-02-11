@@ -1,40 +1,64 @@
 import React from "react";
 import { iMate, Teammate } from "../composites/Teammate";
 
-import Stinky from "../../resources/images/Team/Stinky.gif";
-import DreadPirateDB from "../../resources/images/Team/DreadPirateDroolBeard.png";
-import { Socials } from "../composites/Socials";
-import { Footer } from "../composites/Footer";
+import iStinky from "../../resources/images/Team/Stinky.gif";
+import iDreadPirateDB from "../../resources/images/Team/DreadPirateDroolBeard.png";
+import iFelix from "../../resources/images/Team/0xFelix.png";
+import iArti from "../../resources/images/Team/Arti.png";
+import iBDB from "../../resources/images/Team/BDB.png";
+import iBiddls from "../../resources/images/Team/Biddls.png";
+import iBirds from "../../resources/images/Team/Birds.png";
+import iKoala from "../../resources/images/Team/Koala.png";
+import iSenzor from "../../resources/images/Team/Senzor.png";
+import iUns3r from "../../resources/images/Team/Uns3r.png";
 
-const stinky: iMate = { 
-  image: Stinky, 
-  title: "Stinky",
-  twitter: "nomamesgwei",
-  description: "Solidity Dev, \nVideo Editor, \n& Marketing"
-};
-
-const dreadPirateDB: iMate = { 
-  image: DreadPirateDB, 
-  title: <div className="title-wrapper"><div className="title-super">The Dread Pirate</div><div>Drool Beard</div></div>, 
-  // title: "Dread Pirate Drool Beard", 
-  twitter: "DreadPirateDB",
-  description: "React Dev \n& Content Creator"
-};
+const teammates: iMate[] = [
+  {
+    image: iFelix, 
+    title: "0xFelix",
+  }, { 
+    image: iArti, 
+    title: "Maka Akari",
+  }, { 
+    image: iBDB, 
+    title: "BigDickBandit",
+  }, { 
+    image: iBiddls, 
+    title: "Biddls",
+  }, { 
+    image: iBirds, 
+    title: "0xBirds",
+  }, { 
+    image: iKoala, 
+    title: "Ov3rkoalified",
+  }, { 
+    image: iSenzor, 
+    title: "Senzor",
+  }, { 
+    image: iStinky, 
+    title: "Stinky",
+  }, { 
+    image: iUns3r, 
+    title: "Uns3r",
+  }, { 
+    image: iDreadPirateDB, 
+    title: "Dread Pirate Drool Beard", 
+  }
+];
 
 export class Team extends React.Component {
   
   render(): React.ReactElement {
     return(
-      <div className="team-page">
+      <div className="team-wrapper">
+        <div className="team-header">
+          The Team
+        </div>
         <div className="members">
           <div className="main">
-            <Teammate mate={stinky} />
-            <Teammate mate={dreadPirateDB} />
+            { teammates.map( (mate, idx) => <Teammate key={idx} mate={mate} /> )}
           </div>
         </div>
-        <Footer>
-          <Socials />
-        </Footer>
       </div>
     )
   }

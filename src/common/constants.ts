@@ -2,6 +2,8 @@
 import headerIcon from "../resources/logos/degen-dwarfs.png";
 
 export const GITBOOK_URL  = "https://twistedtech.gitbook.io/bubonic-bastards/";
+export const TWITTER_URL = "https://twitter.com/DegenDwarfs";
+export const DISCORD_URL = "https://discord.gg/fY7QE43VYM";
 
 import MARKETPLACE_LOGO from "../resources/logos/gitbook.svg";
 export const MARKETPLACE_URL = "https://nftkey.app/ftm";
