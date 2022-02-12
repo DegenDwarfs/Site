@@ -1,11 +1,32 @@
 .roadmap-wrapper {
   padding-bottom: 5rem;
   position: relative;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  width: 100%;
+  height: 100vh;
+  grid-template-rows: 1fr 1fr 0.1fr 1fr 0.1fr 1fr 0.1fr 1fr 0.1fr 1fr;
+  grid-template-columns: .5fr 1fr .25fr 0.025fr .25fr 1fr .5fr;
+  grid-template-areas:
+    ".  header  header  header  header  header  ."
+    ".  phase1  .       .       .       .       ."
+    ".  phase1  horiz1  map     .       .       ."
+    ".  phase1  .       map     .       phase2  ."
+    ".  .       .       map     horiz2  phase2  ."
+    ".  phase3  .       map     .       phase2  ."
+    ".  phase3  horiz3  map     .       .       ."
+    ".  phase3  .       map     .       phase4  ."
+    ".  .       .       map     horiz4  phase4  ."
+    ".  .       .       .       .       phase4  ."
+    ;
+
+  .header-wrapper {
+    grid-area: header;
+  }
 
   .roadmap-phase-wrapper {
-    display: flex;
     width: 100%;
-    flex-direction: column;
 
     .phase-header {
       position: relative;
@@ -17,8 +38,9 @@
 
     .phase-container {
       position: relative;
-      width: 24vw;
+      width: 20vw;
       height: auto;
+      margin: auto;
 
       img {
         width: 100%;
@@ -35,6 +57,7 @@
         justify-content: space-evenly;
       
         li {
+          text-align: start;
           padding-left: 2rem;
           margin-left: 3rem;
           margin-right: 1rem;
@@ -43,32 +66,63 @@
       }
     }
 
-    &:nth-child(even) {
-      .phase-container,
-      .phase-header {
-        left: 25vw;
+    &.phase-1 {
+      grid-area: phase1;
+    }
+
+    &.phase-2 {
+      grid-area: phase2;
+
+      img {
+        transform: scaleX(-1);
       }
     }
 
-    &:nth-child(odd) {
-      .phase-container,
-      .phase-header {
-        margin-left: auto;
-        right: 25vw;
+    &.phase-3 {
+      grid-area: phase3;
+
+      img {
+        transform: scaleX(-1) scaleY(-1);
       }
     }
-    
-    &:nth-child(2) .phase-container img {
-      transform: scaleX(-1);
-    }
 
-    &:nth-child(3) .phase-container img {
-      transform: scaleY(-1) scaleX(-1);
-    }
+    &.phase-4 {
+      grid-area: phase4;
 
-    &:nth-child(4) .phase-container img {
-      transform: scaleY(-1);
+      img {
+        transform: scaleY(-1);
+      }
     }
   }
 
+  .vertical-div,
+  .horizontal-div1,
+  .horizontal-div2,
+  .horizontal-div3,
+  .horizontal-div4
+  {
+    width: 100%;
+    height: 100%;
+    background-color: $colorBrown;
+  }
+
+  .vertical-div {
+    grid-area: map;
+  }
+  
+  .horizontal-div1 {
+    grid-area: horiz1;
+  }
+
+  .horizontal-div2 {
+    grid-area: horiz2;
+  }
+
+  .horizontal-div3 {
+    grid-area: horiz3;
+  }
+
+  .horizontal-div4 {
+    grid-area: horiz4;
+  }
 }
