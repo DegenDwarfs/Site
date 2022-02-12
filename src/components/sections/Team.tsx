@@ -47,18 +47,15 @@ const teammates: iMate[] = [
   }
 ];
 
-export class Team extends React.Component {
-  
-  render(): React.ReactElement {
-    return(
-      <div className="team-wrapper">
-        <SectionHeader name={"The Team"}/>
-        <div className="members">
-          <div className="main">
-            { teammates.map( (mate, idx) => <Teammate key={idx} mate={mate} /> )}
-          </div>
-        </div>
+const Team = (_props: unknown, ref: React.LegacyRef<HTMLDivElement> | undefined): React.ReactElement  => (
+  <div className="team-wrapper" ref={ref}>
+    <SectionHeader name={"The Team"}/>
+    <div className="members">
+      <div className="main">
+        { teammates.map( (mate, idx) => <Teammate key={idx} mate={mate} /> )}
       </div>
-    )
-  }
-}
+    </div>
+  </div>
+)
+
+export default React.forwardRef<HTMLDivElement>(Team);

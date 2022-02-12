@@ -1,5 +1,4 @@
 import React from "react";
-import flair from "../../resources/images/roadmap_flair.png";
 import { PhaseProps, RoadmapPhase } from "../composites/RoadmapPhase";
 import { SectionHeader } from "../composites/SectionHeader";
 
@@ -36,12 +35,11 @@ const phases: PhaseProps[] = [
   },
 ]
 
-export function Roadmap(): React.ReactElement {
-  return(
-    <div className="roadmap-wrapper">
-      <SectionHeader name={"Roadmap"}/>
-      { phases.map( (phase, idx) => <RoadmapPhase key={idx} { ...phase }/> )}
-    </div>
-  )
-  
-}
+const Roadmap = (_props: unknown, ref: React.LegacyRef<HTMLDivElement> | undefined): React.ReactElement  => (
+  <div className="roadmap-wrapper" ref={ref}>
+  <SectionHeader name={"Roadmap"}/>
+  { phases.map( (phase, idx) => <RoadmapPhase key={idx} { ...phase }/> )}
+</div>
+)
+
+export default React.forwardRef<HTMLDivElement>(Roadmap);

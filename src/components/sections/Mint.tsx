@@ -5,8 +5,11 @@ import background from "../../resources/images/cave_landscape.png";
 import door from "../../resources/images/door.png";
 import { NavigationButton } from "../buttons/NavigationButtons";
 
-export function Mint(): React.ReactElement {
+export interface NavigationProps {
+  buttonClicked: (name: string) => void;
+}
 
+export function Mint(props: NavigationProps): React.ReactElement {
   return(
     <div className="background-wrapper">
       <img
@@ -20,10 +23,10 @@ export function Mint(): React.ReactElement {
         id="stalactites-img"
       />
       <div className={ "navigation-links" }>
-        <NavigationButton name="Story" />
-        <NavigationButton name="Roadmap" />
-        <NavigationButton name="Team" />
-        <NavigationButton name="Dwarfs" />
+        <NavigationButton name="Story" buttonClicked={props.buttonClicked}/>
+        <NavigationButton name="Roadmap" buttonClicked={props.buttonClicked} />
+        <NavigationButton name="Team" buttonClicked={props.buttonClicked} />
+        <NavigationButton name="Dwarfs" buttonClicked={props.buttonClicked} />
       </div>
       <img 
         className="mint-door-img"

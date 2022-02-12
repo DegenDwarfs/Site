@@ -1,38 +1,37 @@
 import React from "react";
-// import {
-//   BrowserRouter as Router,
-//   Route,
-//   Redirect,
-//   Switch
-// } from "react-router-dom";
+
 import { GlobalHeader } from "./sections/GlobalHeader";
-import { Team } from "./sections/Team";
 import { Mint } from "./sections/Mint";
 import { DappContextProvider } from "../contexts/DappContext";
-import { Story } from "./sections/Story";
-import { Roadmap } from "./sections/Roadmap";
+import Story from "./sections/Story";
+import Roadmap from "./sections/Roadmap";
+import Team from "./sections/Team";
 
 export function App(): React.ReactElement {
+  const storyRef = React.useRef<HTMLDivElement>(null);
+  const roadmapRef = React.useRef<HTMLDivElement>(null);
+  const teamRef = React.useRef<HTMLDivElement>(null);
+
+  const refMap = new Map([
+    ["story", storyRef],
+    ["roadmap", roadmapRef],
+    ["team", teamRef]
+  ])
+
+  function buttonClicked(id: string): void {
+    const ref = refMap.get(id.toLowerCase());
+    if(ref?.current) {
+      ref.current.scrollIntoView({behavior: "smooth", block: "start", inline: "nearest" })
+    }
+  }
+
   return(
-    // <Router >
-      <DappContextProvider>
-        {/* <Switch> */}
-          {/* <Route exact path={"/mint"}> */}
-            <GlobalHeader />
-            <Mint />
-            <Story />
-            <Roadmap />
-            <Team />
-          {/* </Route> */}
-          {/* <Route exact path={"/team"}>
-            <GlobalHeader />
-            <Team />
-          </Route>
-          <Route exact path={"/"}>
-            <Redirect to={"/mint"}/>
-          </Route>
-        </Switch> */}
-      </DappContextProvider>
-    // </Router>
+    <DappContextProvider>
+      <GlobalHeader />
+      <Mint buttonClicked={buttonClicked}/>
+      <Story ref={refMap.get("story")}/>
+      <Roadmap ref={refMap.get("roadmap")}/>
+      <Team ref={refMap.get("team")}/>
+    </DappContextProvider>
   )
 }
