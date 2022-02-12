@@ -1,76 +1,74 @@
-.header-wrapper {
-  display: flex;
-  justify-content: center;
-  padding: 2rem;
-}
+.roadmap-wrapper {
+  padding-bottom: 5rem;
+  position: relative;
 
-.roadmap-phase-wrapper {
-  display: flex;
-  width: 100%;
-  flex-direction: column;
+  .roadmap-phase-wrapper {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
 
-  .phase-header {
-    position: relative;
-    padding-left: 3rem;
-    padding-right: 3rem;
-    font-size: 4rem;
-    color: var(--text-color-two);
-  }
-
-  .phase-container {
-    position: relative;
-    width: 30vw;
-    height: auto;
-
-    img {
-      width: 100%;
+    .phase-header {
+      position: relative;
+      padding-left: 3rem;
+      padding-right: 3rem;
+      font-size: 4rem;
+      color: var(--text-color-two);
     }
 
-    .phase-body {
-      position: absolute;
-      top: 0;
-      height: 100%;
-      width: calc(100% - 3rem);
-      margin-left: 3rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-evenly;
-    
-      li {
-        padding-left: 2rem;
+    .phase-container {
+      position: relative;
+      width: 24vw;
+      height: auto;
+
+      img {
+        width: 100%;
+      }
+
+      .phase-body {
+        position: absolute;
+        top: 0;
+        height: 100%;
+        width: calc(100% - 3rem);
         margin-left: 3rem;
-        margin-right: 1rem;
-        text-indent: -3rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-evenly;
+      
+        li {
+          padding-left: 2rem;
+          margin-left: 3rem;
+          margin-right: 1rem;
+          text-indent: -3rem;
+        }
       }
     }
-  }
 
-  &:nth-child(even) {
-    .phase-container,
-    .phase-header {
-      left: 30vh;
+    &:nth-child(even) {
+      .phase-container,
+      .phase-header {
+        left: 25vw;
+      }
+    }
+
+    &:nth-child(odd) {
+      .phase-container,
+      .phase-header {
+        margin-left: auto;
+        right: 25vw;
+      }
+    }
+    
+    &:nth-child(2) .phase-container img {
+      transform: scaleX(-1);
+    }
+
+    &:nth-child(3) .phase-container img {
+      transform: scaleY(-1) scaleX(-1);
+    }
+
+    &:nth-child(4) .phase-container img {
+      transform: scaleY(-1);
     }
   }
 
-  &:nth-child(odd) {
-    .phase-container,
-    .phase-header {
-      // left: 75vh;
-      margin-left: auto;
-      right: 30vh;
-    }
-  }
-  
-  &:nth-child(2) .phase-container img {
-    transform: scaleX(-1);
-  }
-
-  &:nth-child(3) .phase-container img {
-    transform: scaleY(-1) scaleX(-1);
-  }
-
-  &:nth-child(4) .phase-container img {
-    transform: scaleY(-1);
-  }
 }
-

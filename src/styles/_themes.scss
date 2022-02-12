@@ -1,8 +1,9 @@
 .degen-dwarfs {
   --text-color: #{ $colorYellow };
   --text-color-two: #{ $colorBrown };
+
   --body-background-color: #{ $colorBlack };
-  --body-background-color-two: #{ darken($colorGrey, 15) };
+  --body-background-color-two: #{ $colorBrown };
 
   --button-color: #{ $colorBrown };
   --button-text-color: #{ $colorYellow };

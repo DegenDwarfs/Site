@@ -1,5 +1,7 @@
 .story-wrapper {
   height: 100vh;
+  background: linear-gradient(180deg, var(--body-background-color-two), transparent);
+  padding-bottom: 5rem;
 
   img.story-img {
     position: absolute;

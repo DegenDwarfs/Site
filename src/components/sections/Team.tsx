@@ -1,48 +1,48 @@
 import React from "react";
 import { iMate, Teammate } from "../composites/Teammate";
-
-import iStinky from "../../resources/images/Team/Stinky.gif";
-import iDreadPirateDB from "../../resources/images/Team/DreadPirateDroolBeard.png";
-import iFelix from "../../resources/images/Team/0xFelix.png";
-import iArti from "../../resources/images/Team/Arti.png";
-import iBDB from "../../resources/images/Team/BDB.png";
-import iBiddls from "../../resources/images/Team/Biddls.png";
-import iBirds from "../../resources/images/Team/Birds.png";
-import iKoala from "../../resources/images/Team/Koala.png";
-import iSenzor from "../../resources/images/Team/Senzor.png";
-import iUns3r from "../../resources/images/Team/Uns3r.png";
 import { SectionHeader } from "../composites/SectionHeader";
+
+import stinky from "../../resources/images/Team/Stinky.gif";
+import dreadPirateDb from "../../resources/images/Team/DreadPirateDroolBeard.png";
+import felix from "../../resources/images/Team/0xFelix.png";
+import arti from "../../resources/images/Team/Arti.png";
+import bdb from "../../resources/images/Team/BDB.png";
+import biddls from "../../resources/images/Team/Biddls.png";
+import birds from "../../resources/images/Team/Birds.png";
+import koala from "../../resources/images/Team/Koala.png";
+import senzor from "../../resources/images/Team/Senzor.png";
+import uns3r from "../../resources/images/Team/Uns3r.png";
 
 const teammates: iMate[] = [
   {
-    image: iFelix, 
+    image: felix, 
     title: "0xFelix",
   }, { 
-    image: iArti, 
+    image: arti, 
     title: "Maka Akari",
   }, { 
-    image: iBDB, 
+    image: bdb, 
     title: "BigDickBandit",
   }, { 
-    image: iBiddls, 
+    image: biddls, 
     title: "Biddls",
   }, { 
-    image: iBirds, 
+    image: birds, 
     title: "0xBirds",
   }, { 
-    image: iKoala, 
+    image: koala, 
     title: "Ov3rkoalified",
   }, { 
-    image: iSenzor, 
+    image: senzor, 
     title: "Senzor",
   }, { 
-    image: iStinky, 
+    image: stinky, 
     title: "Stinky",
   }, { 
-    image: iUns3r, 
+    image: uns3r, 
     title: "Uns3r",
   }, { 
-    image: iDreadPirateDB, 
+    image: dreadPirateDb, 
     title: "Dread Pirate Drool Beard", 
   }
 ];

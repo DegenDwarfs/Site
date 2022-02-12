@@ -62,30 +62,6 @@
   }
 }
 
-.header-tagline-banner {
-  height: fit-content;
-  width: fit-content;
-}
-
-.header-tagline {
-  font-family: var(--accent-font);
-  text-align: center;
-  color: var(--accent-color-one);
-  font-size: 6vh;
-  height: 6vh;
-  text-shadow:
-    -1px -1px 0 var(--text-color),
-    1px -1px 0 var(--text-color),
-    -1px 1px 0 var(--text-color),
-    1px 1px 0 var(--text-color);
-}
-
-.header-sub-text {
-  text-align: center;
-  font-size: 2vh;
-  height: 2vh;
-}
-
 .dapp-information {
   margin-top: auto;
   margin-bottom: auto;
@@ -116,14 +92,14 @@
   }
 }
 
-.balance-statement,
-.balance-protocol-icon {
-  margin-top: auto;
-  margin-bottom: auto;
+.header-wrapper {
+  display: flex;
+  justify-content: center;
+  padding: 2rem;
 }
 
 .header-text {
-  color: var(--text-color-two);
+  color: var(--text-color);
   display: flex;
   justify-content: center;
   font-size: 5rem;
