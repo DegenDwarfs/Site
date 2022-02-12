@@ -14,11 +14,6 @@
     transform: translate(-50%, 0);
   }
 
-  // .stalactites-img {
-  //   position: relative;
-  //   width: 100%;
-  // }
-
   .stalactites-img {
     height: 5vh;
     background-size: 100vh;
@@ -33,6 +28,35 @@
     left: 44%;
     bottom: 18%;
     width: 16vw;
+  }
+
+  .brazier-wrapper {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    
+    &.left{
+      left: 33%;
+      bottom: 11%;
+    }
+
+    &.right{
+      left: 65%;
+      bottom: 11%;
+    }
+
+    .brazier-img {
+      width: 6vw;
+      z-index: var(--z-med-low);
+    }
+
+    .flame-img {
+      width: 2vw;
+      margin-left: auto;
+      margin-right: auto;
+      margin-bottom: -1.5rem;
+      z-index: var(--z-med);
+    }
   }
 
   .navigation-links {

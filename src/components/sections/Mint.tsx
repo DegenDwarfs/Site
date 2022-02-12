@@ -1,9 +1,11 @@
 import React from "react";
 
 // import { MintForm } from "../forms/MintForm";
+import { NavigationButton } from "../buttons/NavigationButtons";
 import background from "../../resources/images/cave_landscape.png";
 import door from "../../resources/images/door.png";
-import { NavigationButton } from "../buttons/NavigationButtons";
+import brazier from "../../resources/images/brazier.png";
+import flame from "../../resources/images/flame.gif";
 
 export interface NavigationProps {
   buttonClicked: (name: string) => void;
@@ -34,6 +36,34 @@ export function Mint(props: NavigationProps): React.ReactElement {
         alt="door-img"
         src={door}
       />
+      <div className="brazier-wrapper left">
+        <img 
+          className="flame-img"
+          id="flame-img"
+          alt="flame-img"
+          src={flame}
+        />
+        <img 
+          className="brazier-img"
+          id="brazier-img"
+          alt="brazier-img"
+          src={brazier}
+        />
+      </div>
+      <div className="brazier-wrapper right">
+        <img 
+          className="flame-img"
+          id="flame-img"
+          alt="flame-img"
+          src={flame}
+        />
+        <img 
+          className="brazier-img"
+          id="brazier-img"
+          alt="brazier-img"
+          src={brazier}
+        />
+      </div>
     </div>
   )
 }
