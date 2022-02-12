@@ -2,7 +2,7 @@ import React from "react";
 import { iMate, Teammate } from "../composites/Teammate";
 import { SectionHeader } from "../composites/SectionHeader";
 
-import stinky from "../../resources/images/Team/Stinky.gif";
+import stinky from "../../resources/images/Team/SuperStinky.gif";
 import dreadPirateDb from "../../resources/images/Team/DreadPirateDroolBeard.png";
 import felix from "../../resources/images/Team/0xFelix.png";
 import arti from "../../resources/images/Team/Arti.png";
