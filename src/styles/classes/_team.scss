@@ -1,21 +1,11 @@
 .team-wrapper {
+  height: 100%;
   position: relative;
-  margin-top: 1rem;
-
-  .team-header {
-    color: var(--text-color-two);
-    font-size: 15rem;
-    display: flex;
-    justify-content: center;
-  }
-
+  padding-bottom: 5rem;
+  
   .members {
     display: flex;
     flex-flow: row wrap;
-    height: 82vh;
-    // overflow: scroll;
-    // overflow-y: auto;
-    // overflow-x: hidden;
 
     .main,
     .support {
@@ -26,14 +16,10 @@
       justify-content: space-evenly;
 
       .teammate {
-        // border: gray;
-        // border-style: solid;
-        // border-radius: 3rem;
         display: grid;
         place-items: center;
         text-align: center;
-        // grid-template-rows: 10rem 5rem 25rem 10rem;
-        grid-template-rows: 25rem 10rem;
+        grid-template-rows: 20rem 6rem;
         grid-template-columns: 25rem;
         grid-template-areas:
           "image"
@@ -56,52 +42,8 @@
           font-size: 4rem;
           font-family: var(--accent-font);
           color: var(--accent-color-one);
-          // text-shadow:
-          //   -1px -1px 3px var(--text-color),
-          //   1px -1px 3px var(--text-color),
-          //   -1px 1px 3px var(--text-color),
-          //   1px 1px 3px var(--text-color);
-
-          .title-super {
-            font-size: 2rem;
-            text-align: start;
-          }
-        }
-
-        .twitter {
-          grid-area: twitter;
-          padding-bottom: 0.25rem;
-          color: $colorTwitterBlue;
-
-          > a {
-            font-size: 2rem;
-          }
-        }
-
-        .description {
-          height: 100%;
-          width: 90%;
-          grid-area: description;
-          font-size: 2.5rem;
-          white-space: pre-wrap;
-          margin: auto;
         }
       }
-    }
-  }
-
-  .support .teammate {
-    .title {
-      font-size: 3rem;
-    }
-
-    .twitter,
-    .description {
-      font-size: 2rem;
-    }
-
-    .image {
-      width: 10vw;
     }
   }
 }
