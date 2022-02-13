@@ -8,8 +8,11 @@ import {
   MINT_QUANTITY_MAX,
   CRYPTO_CURRENCY_SYMBOL
 } from "../../common/constants";
+import { ModalWrapper } from "../wrappers/ModalWrapper";
+import { iFormControls } from "../../common/types";
+import scroll from "../../resources/images/blank_scroll.png";
 
-export function MintForm(): React.ReactElement {
+export function MintForm(props: iFormControls): React.ReactElement {
   const { 
     disableMintButton,
     mintDiscount,
@@ -23,10 +26,12 @@ export function MintForm(): React.ReactElement {
 
   function onSubmit(isFreeClaim: boolean, event: React.FormEvent): void {
     event.preventDefault();
+    props.setShowForm(false);
     setMintSubmit(true, isFreeClaim);
   }
 
   function onCancel(): void {
+    props.setShowForm(false);
     setMintQuantity(0);
     setMintSubmit(false, false);
   }
@@ -39,74 +44,82 @@ export function MintForm(): React.ReactElement {
   }
 
   return(
-    <form 
-      className="modal overlay mint-form"
-      onSubmit= {(e): void => onSubmit(false, e)}
-    >
-      <div className="title">
-        {MINT_FORM_TITLE}
-      </div>
-      <div className="row">
-          {mintDiscountMessage()}
-          <button
-            className={"claim-free"}
-            onClick={(e): void => onSubmit(true, e) }
-            disabled={ mintDiscount <= 0 }
-            >
-            Claim Discounted
-          </button>
-      </div>
-      <div className="row">
-        <div className="multiple wrapper">
-          <div className="multiple message">
-            How many would you like to mint?
+    <ModalWrapper displayModal={props.showForm}>
+      <form 
+        className="form"
+        onSubmit= {(e): void => onSubmit(false, e)}
+      >
+        <img      
+          className="scroll-img"
+          id="scroll-img"
+          alt="scroll-img"
+          src={scroll}
+        />
+        <div className="title">
+          {MINT_FORM_TITLE}
+        </div>
+        <div className="row">
+            {mintDiscountMessage()}
+            <button
+              className={"claim-free"}
+              onClick={(e): void => onSubmit(true, e) }
+              disabled={ mintDiscount <= 0 }
+              >
+              Claim Discounted
+            </button>
+        </div>
+        <div className="row">
+          <div className="multiple wrapper">
+            <div className="multiple message">
+              How many would you like to mint?
+            </div>
+            <div className="multiple input-wrapper">
+              <div className="count-label"> {mintPrice} {CRYPTO_CURRENCY_TICKER} x </div>
+              <input 
+                className="count-input"
+                type="number"
+                min={MINT_QUANTITY_MIN}
+                max={MINT_QUANTITY_MAX}
+                step={1}
+                title={MINT_QUANTITY_HELPER_MESSAGE}
+                value={mintQuantity}
+                onChange={ (e): void => { setMintQuantity(e.currentTarget.valueAsNumber) }}
+                />
+                <div className="count-label" > 
+                  = {mintQuantity * mintPrice} {CRYPTO_CURRENCY_TICKER} 
+                </div>
+                <img 
+                    className={"crypto-symbol"}
+                    src= {CRYPTO_CURRENCY_SYMBOL}
+                    alt={"crypto-symbol"}
+                />
+            </div>
           </div>
-          <div className="multiple input-wrapper">
-            <div className="count-label"> {mintPrice} {CRYPTO_CURRENCY_TICKER} x </div>
-            <input 
-              className="count-input"
-              type="number"
-              min={MINT_QUANTITY_MIN}
-              max={MINT_QUANTITY_MAX}
-              step={1}
-              title={MINT_QUANTITY_HELPER_MESSAGE}
-              value={mintQuantity}
-              onChange={ (e): void => { setMintQuantity(e.currentTarget.valueAsNumber) }}
-              />
-              <div className="count-label" > 
-                = {mintQuantity * mintPrice} {CRYPTO_CURRENCY_TICKER} 
-              </div>
-              <img 
-                  className={"crypto-symbol"}
-                  src= {CRYPTO_CURRENCY_SYMBOL}
-                  alt={"crypto-symbol"}
-              />
+        </div>
+        <div className="row">
+          <div className="mint-count">
+            {totalMinted} minted / {maxSupply} total supply
           </div>
         </div>
-      </div>
-      <div className="row">
-        <div className="mint-count">
-          {totalMinted} minted / {maxSupply} total supply
-        </div>
-      </div>
-      <div className="row">
-        <div className="buttons-wrapper">
-          <button
-            disabled={ disableMintButton || mintQuantity === 0 }
-            className={"submit"}
-            type="submit"
+        <div className="row">
+          <div className="buttons-wrapper">
+            <button
+              disabled={ disableMintButton || mintQuantity === 0 }
+              className={"submit"}
+              type="submit"
+              >
+              Submit
+            </button>
+            <button
+              className={"cancel"}
+              type="button"
+              onClick={ onCancel }
             >
-            Submit
-          </button>
-          <button
-            className={"cancel"}
-            type="button"
-            onClick={ onCancel }
-          >
-            Cancel
-          </button>
+              Cancel
+            </button>
+          </div>
         </div>
-      </div>
-    </form>
+      </form>
+    </ModalWrapper>
   )
 }

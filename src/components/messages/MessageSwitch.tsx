@@ -4,6 +4,7 @@ import { DismissableMessage } from "./DismissableMessage";
 import { NoWalletDetected } from "./NoWalletMessage";
 import { WalletConnected } from "./ConnectedMessage";
 import { Messages, MINT_IN_PROGRESS, MINT_SUCCESS_MESSAGE } from "../../common/constants";
+import { NonDismissableMessage } from "./NonDismissableMessage";
 
 export function MessageSwitch(): React.ReactElement {
   const { errorMessage, messageStatus } = useContext(DappContext);
@@ -12,7 +13,10 @@ export function MessageSwitch(): React.ReactElement {
     case Messages.WalletMissing: {
       return <NoWalletDetected />
     } 
-    case Messages.NetworkError:
+    case Messages.ContractError:
+    case Messages.NetworkError: {
+      return <NonDismissableMessage message={errorMessage as string}/>
+    }
     case Messages.TransactionError: {
       return <DismissableMessage message={errorMessage as string} />
     }

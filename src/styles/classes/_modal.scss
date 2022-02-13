@@ -17,6 +17,11 @@
   background-color: rgba(120, 120, 120, 0.42);
 }
 
+// Works but toggles scroll bar on/off
+// .ReactModal__Body--open {
+//   overflow-y: hidden;
+// }
+
 .modal {
   position: absolute;
   padding: 0.5rem;
@@ -29,70 +34,55 @@
   left: 50%;
   right: 50%;
   transform: translate(-50%, -50%);
+  outline: none;
+
+  // background-image: url("../../resources/images/blank_scroll.png");
+  // background-size: contain;
+  // background-repeat: no-repeat;
+  // background-position: center;
+}
+
+.scroll-img {
+  position: absolute;
+  height: 70vh;
+  left: 50%;
+  transform: translate(-50%, 0);
 }
 
 .form,
 .mint-form,
 .warning-form {
+  color: var(--text-color-two);
+  border: none;
+
+  width: calc(100% - 5vw);
+  margin: auto;
+  margin-top: 12vh;
   display: flex;
   flex-direction: column;
-  // background-color: rgba(var(--body-background-color), 0.5);
-  background-color: rgba($colorBlack, 0.6);
-  border-color: var(--button-color);
-  border-width: 0.75rem;
-  border-style: solid;
-  border-radius: 1.5rem;
+  z-index: var(--z-high);
+
   justify-content: space-evenly;
   align-content: center;
   text-align: center;
   height: fit-content;
   padding: 0.25rem;
 
-  &.rename,
-  &.antidote,
-  &.infect,
-  &.approve {
-    background-color: $colorBlack;
-
-    label {
-      margin: auto 0;
-    }
-
-    .description {
-      width: 30vw;
-      align-items: center;
-      margin: 2rem auto;
-
-      @media (max-width: $smallScreen) {
-        width: 100%;
-      }
-    }
-
-    .new-name-input {
-      width: 34rem;
-
-      @media (max-width: $smallScreen) {
-        width: 28rem;
-        font-size: 1.74rem;
-      }
-    }
-  }
-
   .title {
+    display: flex;
+    justify-content: center;
+    z-index: var(--z-med);
     padding-bottom: 1rem;
     font-size: 4rem;
     font-weight: bold;
-    color: var(--accent-color-two);
-    text-shadow:
-      -1px -1px 3px var(--text-color),
-      1px -1px 3px var(--text-color),
-      -1px 1px 3px var(--text-color),
-      1px 1px 3px var(--text-color);
+    color: var(--text-color-two);
+    font-family: var(--accent-font);
   }
 
   .row {
+    z-index: var(--z-med);
     display: flex;
-    padding-top: 1rem;
+    padding-top: 2rem;
     flex-direction: row;
     justify-content: center;
   }
@@ -120,6 +110,10 @@
     padding-bottom: 0.5rem;
   }
 
+  .warning-message {
+    width: 25vw;
+  }
+
   .count-input {
     border-color: var(--border-color);
     background-color: var(--input-color);
@@ -141,6 +135,7 @@
   }
 
   button {
+    position: relative;
     background-color: var(--button-color);
     margin-left: 0.5rem;
     margin-right: 0.5rem;

@@ -7,6 +7,7 @@ import {
   MINT_BUTTON_NO_WALLET_MESSAGE
 } from "../../common/constants";
 
+// TODO: REMOVE - UNUSED
 export function MintButton(): React.ReactElement {
   const {
     disableMintButton,

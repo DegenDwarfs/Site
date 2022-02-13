@@ -16,7 +16,7 @@ export const CRYPTO_CURRENCY_TICKER = "ETH";
 
 export const NETWORK_NAME = "Ethereum Mainnet";
 
-export const MINT_FORM_TITLE = "Become a Degen Dwarf!";
+export const MINT_FORM_TITLE = "Delve with the Dwarves!";
 
 export const MINT_QUANTITY_MIN = 1;
 export const MINT_QUANTITY_MAX = 20;
@@ -67,7 +67,9 @@ export enum Messages {
   WalletDisconnected = "WalletDisconnected",
   WalletConnected = "WalletConnected",
   NetworkError = "NetworkError",
+  ContractError = "ContractError",
   TransactionError = "TransactionError",
   TransactionSuccess = "TransactionSuccess",
-  TransactionPending = "TransactionPending"
+  TransactionPending = "TransactionPending",
+  MintNotLive = "MintNotLive"
 }

@@ -29,7 +29,7 @@ const dappStateInitial = {
 
   txBeingSent: undefined, // The ID of transactions being sent
   errorMessage: undefined,
-  messageStatus: Messages.WalletDisconnected,
+  messageStatus: Messages.MintNotLive, // was WalletDisconnected
 
   startTime: undefined,
   endTime: undefined,
@@ -47,7 +47,7 @@ const dappStateInitial = {
   mintQuantity: 0,
 
   disableMintButton: true,
-  warningMessage: undefined,
+  warningMessage: "Mint Not Live", // Was "Connect Wallet"
 
   connectWallet: noOp,
   disconnectWallet: noOp,
@@ -100,7 +100,6 @@ export const DappContext = React.createContext<iDappState>(dappStateInitial);
 export class DappContextProvider extends Component<unknown, iDappState> {
 
   private _contract!: ethers.Contract; 
-  private _bloodContract!: ethers.Contract; 
   private _provider!: ethers.providers.Web3Provider;
   private _pollDataInterval: NodeJS.Timer | undefined;
   private web3: Web3 = new Web3();
@@ -133,10 +132,14 @@ export class DappContextProvider extends Component<unknown, iDappState> {
   componentDidMount(): void {
     const ethers = window.ethereum;
     const ethereumDefined =  ethers !== undefined;
+
+    const messageStatus = ethereumDefined
+      ? Messages.MintNotLive //Messages.WalletDisconnected 
+      : Messages.WalletMissing;
     
     if(ethereumDefined){
       this.setState({ 
-        messageStatus: ethereumDefined ? Messages.WalletDisconnected : Messages.WalletMissing, 
+        messageStatus,
         disableMintButton: !ethereumDefined
       }
         , () => {
@@ -331,7 +334,8 @@ export class DappContextProvider extends Component<unknown, iDappState> {
         this.setState({ 
           disableMintButton: true,
           errorMessage: "Error connecting to contract",
-          messageStatus: Messages.NetworkError
+          warningMessage: "Error Connecting to contract",
+          messageStatus: Messages.ContractError,
         });
         return;
       }

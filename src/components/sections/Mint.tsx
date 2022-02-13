@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 
 // import { MintForm } from "../forms/MintForm";
 import { NavigationButton } from "../buttons/NavigationButtons";
@@ -6,12 +6,17 @@ import background from "../../resources/images/cave_landscape.png";
 import door from "../../resources/images/door.png";
 import brazier from "../../resources/images/brazier.png";
 import flame from "../../resources/images/flame.gif";
+import { MintForm } from "../forms/MintForm";
+import { WarningMessage } from "../forms/WarningMessage";
+import { FormSwitch } from "../forms/FormSwitch";
 
 export interface NavigationProps {
   buttonClicked: (name: string) => void;
 }
 
 export function Mint(props: NavigationProps): React.ReactElement {
+  const [ showForm, setShowForm ] = useState(false);
+
   return(
     <div className="background-wrapper">
       <img
@@ -35,7 +40,13 @@ export function Mint(props: NavigationProps): React.ReactElement {
         id="door-img"
         alt="door-img"
         src={door}
+        onClick={ ():void => { console.log('Mint Door Clicked'); setShowForm(true); } }
       />
+      <FormSwitch 
+        showForm={showForm} 
+        setShowForm={setShowForm}  
+      />
+
       <div className="brazier-wrapper left">
         <img 
           className="flame-img"

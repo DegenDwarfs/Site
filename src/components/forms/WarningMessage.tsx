@@ -1,23 +1,34 @@
 import React from "react";
 import { DappContext } from "../../contexts/DappContext";
-import { MINT_IN_PROGRESS } from '../../common/constants';
 import { ModalWrapper } from "../wrappers/ModalWrapper";
+import scroll from "../../resources/images/blank_scroll.png";
+import { iFormControls } from "../../common/types";
 
-export function WarningMessage(): React.ReactElement {
-  const { warningMessage, setWarningMessage } = React.useContext(DappContext);
+export function WarningMessage(props: iFormControls): React.ReactElement {
+  const { warningMessage } = React.useContext(DappContext);
 
   function onOk(): void {
-    setWarningMessage(undefined);
+    props.setShowForm(false);
   }
 
   return(
-    <ModalWrapper displayModal={warningMessage !== undefined && warningMessage !== MINT_IN_PROGRESS}>
+    <ModalWrapper 
+      displayModal={props.showForm}
+    >
       <form className="warning-form">
+        <img      
+          className="scroll-img"
+          id="scroll-img"
+          alt="scroll-img"
+          src={scroll}
+        />
         <div className="title">
-          Note:
+          Beware:
         </div>
-        <div>
-          {warningMessage}
+        <div className="row">
+          <div className="warning-message">
+            {warningMessage}
+          </div>
         </div>
         <div className="buttons-wrapper">
           <button

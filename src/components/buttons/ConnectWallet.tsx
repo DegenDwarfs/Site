@@ -7,7 +7,7 @@ export function ConnectWallet(): React.ReactElement {
   const smallScreen = getComputedStyle(document.documentElement).getPropertyValue(SMALL_SCREEN_VARIABLE_NAME);
   const { messageStatus, connectWallet, userAddress, setWarningMessage } = React.useContext(DappContext);
   const isAddressDefined = userAddress !== undefined;
-  const disableConnectButton = messageStatus === Messages.WalletMissing;
+  const disableConnectButton = messageStatus === Messages.WalletMissing || messageStatus === Messages.NetworkError;
   const connectText = window.matchMedia(`(max-width: ${smallScreen})`).matches ? "Connect Wallet" : "Connect";
 
   function connectDisabledClick(): void {
@@ -18,6 +18,10 @@ export function ConnectWallet(): React.ReactElement {
     return(
       <ConnectedWallet address={userAddress}/>
     )
+  }
+
+  if(messageStatus === Messages.MintNotLive){
+    return <div> Mint not yet live</div>
   }
 
   return (
