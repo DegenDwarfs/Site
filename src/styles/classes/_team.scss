@@ -31,6 +31,9 @@
           grid-area: image;
           width: auto;
           height: 90%;
+          mask-image: url("../../resources/images/torn-paper.png");
+          mask-position: center;
+          mask-size: cover;
         }
 
         .title {
