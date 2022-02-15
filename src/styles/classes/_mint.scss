@@ -25,9 +25,10 @@
 
   .mint-door-img {
     position: absolute;
-    left: 44%;
     bottom: 18%;
     width: 16vw;
+    left: 50%;
+    transform: translate(-50%, 0);
   }
 
   .brazier-wrapper {
@@ -99,10 +100,6 @@
   z-index: var(--z-high);
 }
 
-// .mint-form {
-//   background-image: url("../../resources/images/blank_scroll.png")
-// }
-
 .mouse-over-audio {
   position: fixed;
   z-index: var(--z-med-sup);
@@ -118,5 +115,49 @@
     opacity: 0;
     border-color: var(--border-color);
     pointer-events: none;
+  }
+}
+
+
+@media (max-width: $smallScreen) {
+  .background-wrapper {
+    height: 55vh;
+    padding-bottom: 5rem;
+    
+    .mint-door-img {
+      position: absolute;
+      left: 50%;
+      bottom: 41%;
+      width: 35vw;
+      transform: translate(-50%, 0);
+    }
+  
+    .brazier-wrapper {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      
+      &.left{
+        left: 13%;
+        bottom: 53%;
+      }
+  
+      &.right{
+        left: 75%;
+        bottom: 53%;
+      }
+  
+      .brazier-img {
+        display: none;
+      }
+  
+      .flame-img {
+        width: 12vw;
+        margin-left: auto;
+        margin-right: auto;
+        margin-bottom: -1.5rem;
+        z-index: var(--z-med);
+      }
+    }
   }
 }

@@ -15,41 +15,41 @@ import uns3r from "../../resources/images/Team/Uns3r.png";
 
 const teammates: iMate[] = [
   {
-    image: felix, 
-    title: "0xFelix",
-  }, { 
     image: arti, 
     title: "Maka Akari",
-  }, { 
-    image: bdb, 
-    title: "BigDickBandit",
-  }, { 
-    image: biddls, 
-    title: "Biddls",
-  }, { 
-    image: birds, 
-    title: "0xBirds",
-  }, { 
-    image: koala, 
-    title: "Ov3rkoalified",
   }, { 
     image: senzor, 
     title: "Senzor",
   }, { 
+    image: bdb, 
+    title: "BigDickBandit",
+  }, { 
     image: stinky, 
     title: "Stinky",
+  }, { 
+    image: dreadPirateDb, 
+    title: "Dread Pirate Drool Beard", 
+  }, { 
+    image: koala, 
+    title: "Ov3rkoalified",
+  }, { 
+    image: biddls, 
+    title: "Biddls",
   }, { 
     image: uns3r, 
     title: "Uns3r",
   }, { 
-    image: dreadPirateDb, 
-    title: "Dread Pirate Drool Beard", 
+    image: felix, 
+    title: "0xFelix",
+  }, { 
+    image: birds, 
+    title: "0xBirds",
   }
 ];
 
 const Team = (_props: unknown, ref: React.LegacyRef<HTMLDivElement> | undefined): React.ReactElement  => (
   <div className="team-wrapper" ref={ref}>
-    <SectionHeader name={"The Team"}/>
+    <SectionHeader name={"Team"}/>
     <div className="members">
       <div className="main">
         { teammates.map( (mate, idx) => <Teammate key={idx} mate={mate} /> )}

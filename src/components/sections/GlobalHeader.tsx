@@ -1,32 +1,33 @@
 import React from "react";
 import { headerIcon, SMALL_SCREEN_VARIABLE_NAME } from "../../common/constants";
+import { getIsSmallScreen } from "../../common/functions";
 import { ConnectWallet } from "../buttons/ConnectWallet";
 import { Socials } from "../composites/Socials";
 import { MessageSwitch } from "../messages/MessageSwitch";
 import { HeaderLinks } from "../navigation/HeaderLinks";
 import Menu from "../navigation/Menu";
+import { NavigationProps } from "./Mint";
 
-export function GlobalHeader(): React.ReactElement {
-  // const smallScreen = getComputedStyle(document.documentElement).getPropertyValue(SMALL_SCREEN_VARIABLE_NAME);
+export function GlobalHeader(props: NavigationProps): React.ReactElement {
+  const isSmallScreen = getIsSmallScreen();
 
-  // if(window.matchMedia(`(max-width: ${smallScreen})`).matches) {
-  //   return (
-  //     <div className="global-header">
-  //       <div className="header left"> 
-  //         <Menu />
-  //       </div>
-  //       <div className="header right">     
-  //         <div className="dapp-information">
-  //           <MessageSwitch />
-  //         </div>
-  //       </div>
-  //     </div>
-  //   )
-  // } else {
+  if(isSmallScreen) {
     return (
       <div className="global-header">
         <div className="header left"> 
-          {/* <HeaderLinks /> */}
+          <Menu buttonClicked={props.buttonClicked}/>
+        </div>
+        <div className="header right">     
+          <div className="dapp-information">
+            <MessageSwitch />
+          </div>
+        </div>
+      </div>
+    )
+  } else {
+    return (
+      <div className="global-header">
+        <div className="header left"> 
           <Socials />
         </div>
         <div className="header center">
@@ -48,5 +49,5 @@ export function GlobalHeader(): React.ReactElement {
         </div>
       </div>
     )
-  // }
+  }
 }

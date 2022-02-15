@@ -1,14 +1,13 @@
 import React, { useState } from "react";
 
-// import { MintForm } from "../forms/MintForm";
 import { NavigationButton } from "../buttons/NavigationButtons";
 import background from "../../resources/images/cave_landscape.png";
+import background_portrait from "../../resources/images/cave_portrait.png";
 import door from "../../resources/images/door.png";
 import brazier from "../../resources/images/brazier.png";
 import flame from "../../resources/images/flame.gif";
-import { MintForm } from "../forms/MintForm";
-import { WarningMessage } from "../forms/WarningMessage";
 import { FormSwitch } from "../forms/FormSwitch";
+import { getIsSmallScreen } from "../../common/functions";
 
 export interface NavigationProps {
   buttonClicked: (name: string) => void;
@@ -16,25 +15,28 @@ export interface NavigationProps {
 
 export function Mint(props: NavigationProps): React.ReactElement {
   const [ showForm, setShowForm ] = useState(false);
-
+  const isSmallScreen = getIsSmallScreen();
+  
   return(
     <div className="background-wrapper">
       <img
         className="background-img"
         id="background-img"
         alt="background-img"
-        src={background}
+        src={ isSmallScreen ? background_portrait : background }
       />
       <div 
         className="stalactites-img"
         id="stalactites-img"
       />
-      <div className={ "navigation-links" }>
-        <NavigationButton name="Story" buttonClicked={props.buttonClicked}/>
-        <NavigationButton name="Roadmap" buttonClicked={props.buttonClicked} />
-        <NavigationButton name="Team" buttonClicked={props.buttonClicked} />
-        <NavigationButton name="Dwarfs" buttonClicked={props.buttonClicked} />
-      </div>
+      { !isSmallScreen && 
+        <div className={ "navigation-links" }>
+          <NavigationButton name="Story" buttonClicked={props.buttonClicked}/>
+          <NavigationButton name="Roadmap" buttonClicked={props.buttonClicked} />
+          <NavigationButton name="Team" buttonClicked={props.buttonClicked} />
+          <NavigationButton name="Dwarfs" buttonClicked={props.buttonClicked} />
+        </div>
+      }
       <img 
         className="mint-door-img"
         id="door-img"

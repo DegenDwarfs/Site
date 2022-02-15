@@ -21,7 +21,7 @@ export function ConnectWallet(): React.ReactElement {
   }
 
   if(messageStatus === Messages.MintNotLive){
-    return <div> Mint not yet live</div>
+    return <></>
   }
 
   return (

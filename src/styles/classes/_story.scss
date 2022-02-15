@@ -13,6 +13,16 @@
     height: 85vh;
     transform: translate(-50%, 0);
   }
+
+  @media (max-width: $smallScreen) {
+    & {
+      height: 60vh;
+    }
+
+    img.story-img {
+      height: 50vh;
+    }
+  }
 }
 
 .story-content {

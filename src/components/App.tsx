@@ -19,6 +19,7 @@ export function App(): React.ReactElement {
   ])
 
   function buttonClicked(id: string): void {
+    console.log("app level -button clicked:", id)
     const ref = refMap.get(id.toLowerCase());
     if(ref?.current) {
       ref.current.scrollIntoView({behavior: "smooth", block: "start", inline: "nearest" })
@@ -27,7 +28,7 @@ export function App(): React.ReactElement {
 
   return(
     <DappContextProvider>
-      <GlobalHeader />
+      <GlobalHeader buttonClicked={buttonClicked}/>
       <Mint buttonClicked={buttonClicked}/>
       <Story ref={refMap.get("story")}/>
       <Roadmap ref={refMap.get("roadmap")}/>
