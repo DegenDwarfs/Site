@@ -9,12 +9,19 @@
   width: 70%;
   position: fixed;
   background-color: $colorGrey;
+  background-image: url("../../resources/images/cave_wall.png");
+  background-repeat: no-repeat;
+  background-size: cover;
   z-index: var(--z-high-sub);
   flex-direction: column;
   display: flex;
   opacity: 0;
   transition: opacity .5s ease-in, height 1.5s ease, visibility linear .5s;
   visibility: hidden;
+
+  border: $colorGrey;
+  border-width: 0 0.5rem 0 0;
+  border-style: solid;
 
   &.open {
     transform: translateY(0);
@@ -50,6 +57,30 @@
   .mint-not-live-wrapper {
     padding-top: 2rem;
     text-align: center;
+  }
+
+  .header-thumbnail {
+    position: absolute;
+    right: 1rem;
+    top: 1rem;
+
+    .header-thumbnail-gif {
+      height: 8vh;
+    }
+  }
+
+  @media (max-width: $mediumScreen) {
+    .navigation-button-wrapper {
+      width: 16vh;
+    }
+
+    .menu-stalctites-img {
+      position: absolute;
+      width: 100%;
+    }
+  }
+
+  @media (max-width: $smallScreen) {
   }
 }
 
@@ -129,9 +160,7 @@
     :nth-child(3) {
       transform: rotate(0);
     }
-  }
-
-  
+  } 
 
   // not moving the "close" button at all
   // @media (max-width: $smallScreen) {

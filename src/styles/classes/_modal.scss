@@ -94,7 +94,7 @@
     align-content: center;
     text-align: center;
 
-    @media (max-width: $smallScreen) {
+    @media (max-width: $mediumScreen) {
       display: block;
       margin: auto;
     }

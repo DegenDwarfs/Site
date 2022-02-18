@@ -1,4 +1,4 @@
-import { SMALL_SCREEN_VARIABLE_NAME } from "./constants";
+import { MEDIUM_SCREEN_VARIABLE_NAME, SMALL_SCREEN_VARIABLE_NAME } from "./constants";
 
 export function soundTrigger(audioFile: string): Promise<void> {
   const audioObject = new Audio();
@@ -18,5 +18,11 @@ export function randNumber(max: number): number {
 export function getIsSmallScreen(): boolean {
   return window.matchMedia(
     `(max-width: ${getComputedStyle(document.documentElement).getPropertyValue(SMALL_SCREEN_VARIABLE_NAME)})`)
+    .matches;
+}
+
+export function getIsMediumScreen(): boolean {
+  return window.matchMedia(
+    `(max-width: ${getComputedStyle(document.documentElement).getPropertyValue(MEDIUM_SCREEN_VARIABLE_NAME)})`)
     .matches;
 }

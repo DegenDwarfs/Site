@@ -14,10 +14,9 @@
     transform: translate(-50%, 0);
   }
 
-  @media (max-width: $smallScreen) {
-    & {
-      height: 60vh;
-    }
+  @media (max-width: $mediumScreen) {
+    height: 60vh;
+    padding-bottom: 1rem;
 
     img.story-img {
       height: 50vh;

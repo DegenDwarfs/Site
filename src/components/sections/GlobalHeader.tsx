@@ -1,17 +1,16 @@
 import React from "react";
-import { headerIcon, SMALL_SCREEN_VARIABLE_NAME } from "../../common/constants";
-import { getIsSmallScreen } from "../../common/functions";
+import { headerIcon } from "../../common/constants";
+import { getIsMediumScreen } from "../../common/functions";
 import { ConnectWallet } from "../buttons/ConnectWallet";
 import { Socials } from "../composites/Socials";
 import { MessageSwitch } from "../messages/MessageSwitch";
-import { HeaderLinks } from "../navigation/HeaderLinks";
 import Menu from "../navigation/Menu";
 import { NavigationProps } from "./Mint";
 
 export function GlobalHeader(props: NavigationProps): React.ReactElement {
-  const isSmallScreen = getIsSmallScreen();
+  const isMediumScreen = getIsMediumScreen();
 
-  if(isSmallScreen) {
+  if(isMediumScreen) {
     return (
       <div className="global-header">
         <div className="header left"> 

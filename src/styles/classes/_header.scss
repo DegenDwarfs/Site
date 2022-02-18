@@ -5,7 +5,7 @@
   // padding-top: 0.25vh;
   margin: auto;
   background-color: var(--body-background-color);
-  z-index: var(--z-high-sup);
+  z-index: var(--z-abs-top);
 
   .crypto-symbol {
     height: 3vh;
@@ -14,7 +14,7 @@
     margin-bottom: auto;
   }
 
-  @media (max-width: $smallScreen) {
+  @media (max-width: $mediumScreen) {
     position: fixed;
   }
 
@@ -44,7 +44,7 @@
     text-align: center;
   }
 
-  @media (max-width: $smallScreen) {
+  @media (max-width: $mediumScreen) {
     .social-media-links {
       width: 100%;
     }
@@ -74,9 +74,9 @@
   z-index: var(--z-med-sup);
   height: 15vh;
 
-  @media (max-width: $mediumScreen) {
-    display: none;
-  }
+  // @media (max-width: $mediumScreen) {
+  //   display: none;
+  // }
 }
 
 .dapp-information {
@@ -114,6 +114,10 @@
   justify-content: center;
   padding: 2rem;
   z-index: var(--z-med);
+
+  @media (max-width: $mediumScreen) {
+    padding: 0;
+  }
 }
 
 .header-text {

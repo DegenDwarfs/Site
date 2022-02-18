@@ -7,7 +7,7 @@ import door from "../../resources/images/door.png";
 import brazier from "../../resources/images/brazier.png";
 import flame from "../../resources/images/flame.gif";
 import { FormSwitch } from "../forms/FormSwitch";
-import { getIsSmallScreen } from "../../common/functions";
+import { getIsMediumScreen, getIsSmallScreen } from "../../common/functions";
 
 export interface NavigationProps {
   buttonClicked: (name: string) => void;
@@ -16,6 +16,7 @@ export interface NavigationProps {
 export function Mint(props: NavigationProps): React.ReactElement {
   const [ showForm, setShowForm ] = useState(false);
   const isSmallScreen = getIsSmallScreen();
+  const isMediumScreen = getIsMediumScreen();
   
   return(
     <div className="background-wrapper">
@@ -29,7 +30,7 @@ export function Mint(props: NavigationProps): React.ReactElement {
         className="stalactites-img"
         id="stalactites-img"
       />
-      { !isSmallScreen && 
+      { !isMediumScreen && 
         <div className={ "navigation-links" }>
           <NavigationButton name="Story" buttonClicked={props.buttonClicked}/>
           <NavigationButton name="Roadmap" buttonClicked={props.buttonClicked} />

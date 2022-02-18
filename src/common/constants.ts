@@ -44,6 +44,7 @@ export {
 
 /* --------- PERMANENT CONSTANTS  --------- */
 export const SMALL_SCREEN_VARIABLE_NAME = '--small-screen';
+export const MEDIUM_SCREEN_VARIABLE_NAME = '--medium-screen';
 export const ERROR_CODE_TX_REJECTED_BY_USER = 4001;
 
 export const MINT_IN_PROGRESS = "Mint In Progress";

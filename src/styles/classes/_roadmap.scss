@@ -5,7 +5,8 @@
   place-items: center;
   text-align: center;
   width: 100%;
-  height: 100vh;
+  // height: 100vh;
+  height: 100%;
   grid-template-rows: 1fr 1fr 0.1fr 1fr 0.1fr 1fr 0.1fr 1fr 0.1fr 1fr;
   grid-template-columns: .5fr 1fr .25fr 0.025fr .25fr 1fr .5fr;
   grid-template-areas:
@@ -47,14 +48,18 @@
       }
 
       .phase-body {
+        font-size: 3vh;
         position: absolute;
         top: 0;
-        height: 100%;
-        width: calc(100% - 3rem);
-        margin-left: 3rem;
+        height: calc(100% - 3rem);
+        width: 100%;
+        // width: calc(100% - 3rem);
+        // margin-left: 3rem;
         display: flex;
         flex-direction: column;
         justify-content: space-evenly;
+        margin-top: 1rem;
+        margin-bottom: 1rem;
       
         li {
           text-align: start;
@@ -124,5 +129,33 @@
 
   .horizontal-div4 {
     grid-area: horiz4;
+  }
+
+  @media (max-width: $mediumScreen) {
+    padding-bottom: 1rem;
+    grid-template-rows: 0.5fr 1fr 0.2fr 1fr 0.2fr 1fr 0.2fr 1fr 0.2fr;
+    grid-template-columns: 0.5fr 1fr 0.1fr 1fr 0.5fr;
+    grid-template-areas:
+      "header header header header header"
+      ".    phase1   phase1 phase1 .     "
+      ".    .   horiz1  .   .  "
+      ".   phase2    phase2 phase2 .     "
+      ".     .  horiz2  .   .  "
+      ".  phase3    phase3 phase3 .     "
+      ".    .   horiz3 . .     "
+      ".     phase4   phase4  phase4 .     "
+      ".    .   .       .   .  "
+      ;
+
+      .roadmap-phase-wrapper {
+        
+        .phase-container {
+          width: 100%;
+
+          .phase-body {
+            font-size: 2rem;
+          }
+        }
+      }
   }
 }

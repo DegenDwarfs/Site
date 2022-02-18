@@ -17,7 +17,7 @@
       font-size: 2.5rem;
     }
 
-    @media (max-width: $smallScreen) {
+    @media (max-width: $mediumScreen) {
       font-size: 1rem;
 
       a {
@@ -80,7 +80,7 @@
       }
     }
 
-    @media (max-width: $smallScreen) {
+    @media (max-width: $mediumScreen) {
       display: block;
       overflow: hidden;
 
