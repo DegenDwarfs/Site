@@ -7,7 +7,7 @@ import door from "../../resources/images/door.png";
 import brazier from "../../resources/images/brazier.png";
 import flame from "../../resources/images/flame.gif";
 import { FormSwitch } from "../forms/FormSwitch";
-import { getIsMediumScreen, getIsSmallScreen } from "../../common/functions";
+import { getIsMediumScreen, getIsSmallScreen, iOS } from "../../common/functions";
 
 export interface NavigationProps {
   buttonClicked: (name: string) => void;
@@ -17,6 +17,7 @@ export function Mint(props: NavigationProps): React.ReactElement {
   const [ showForm, setShowForm ] = useState(false);
   const isSmallScreen = getIsSmallScreen();
   const isMediumScreen = getIsMediumScreen();
+  const isIOS = iOS();
   
   return(
     <div className="background-wrapper">
@@ -39,7 +40,7 @@ export function Mint(props: NavigationProps): React.ReactElement {
         </div>
       }
       <img 
-        className="mint-door-img"
+        className={ `mint-door-img ${isIOS ? "ios" : ""}`}
         id="door-img"
         alt="door-img"
         src={door}
@@ -50,7 +51,7 @@ export function Mint(props: NavigationProps): React.ReactElement {
         setShowForm={setShowForm}  
       />
 
-      <div className="brazier-wrapper left">
+      <div className={ `brazier-wrapper left ${isIOS ? "ios" : ""}` }>
         <img 
           className="flame-img"
           id="flame-img"
@@ -64,7 +65,7 @@ export function Mint(props: NavigationProps): React.ReactElement {
           src={brazier}
         />
       </div>
-      <div className="brazier-wrapper right">
+      <div className={ `brazier-wrapper right ${isIOS ? "ios" : ""}` }>
         <img 
           className="flame-img"
           id="flame-img"

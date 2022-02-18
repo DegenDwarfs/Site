@@ -37,9 +37,10 @@
     display: flex;
     flex-direction: column;
     bottom: 11%;
+    transform: translate( -50%, 0);
     
     &.left{
-      left: 33%;
+      left: 35%;
     }
 
     &.right{
@@ -47,12 +48,12 @@
     }
 
     .brazier-img {
-      width: 6vw;
+      width: 8vw;
       z-index: var(--z-med-low);
     }
 
     .flame-img {
-      width: 2vw;
+      width: 4vw;
       margin-left: auto;
       margin-right: auto;
       margin-bottom: -1.5rem;
@@ -142,11 +143,11 @@
       bottom: 30%;
       
       &.left{
-        left: 29%;
+        left: 35%;
       }
   
       &.right{
-        left: 63%;
+        left: 66%;
       }
 
       .brazier-img {
@@ -164,7 +165,6 @@
   }
 }
 
-
 @media (max-width: $smallScreen) {
   .background-wrapper {
     height: 55vh;
@@ -180,6 +180,10 @@
       position: absolute;
       bottom: 37%;
       width: 35vw;
+
+      &.ios {
+        bottom: 45%
+      }
     }
   
     .brazier-wrapper {
@@ -187,13 +191,17 @@
       display: flex;
       flex-direction: column;
       bottom: 50%;
+
+      &.ios {
+        bottom: 47%
+      }
       
       &.left{
-        left: 13%;
+        left: 20%;
       }
   
       &.right{
-        left: 75%;
+        left: 80%;
       }
   
       .brazier-img {
