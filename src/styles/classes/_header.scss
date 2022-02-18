@@ -1,9 +1,11 @@
 .global-header {
-  width: 98%;
+  width: 100%;
   height: 8vh;
   display: flex;
-  padding-top: 0.25vh;
+  // padding-top: 0.25vh;
   margin: auto;
+  background-color: var(--body-background-color);
+  z-index: var(--z-high-sup);
 
   .crypto-symbol {
     height: 3vh;
@@ -11,6 +13,11 @@
     margin-top: auto;
     margin-bottom: auto;
   }
+
+  @media (max-width: $smallScreen) {
+    position: fixed;
+  }
+
 }
 
 .header {
@@ -38,10 +45,6 @@
   }
 
   @media (max-width: $smallScreen) {
-    & {
-      position: static;
-      background-color: red;
-    }
     .social-media-links {
       width: 100%;
     }

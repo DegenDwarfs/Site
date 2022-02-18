@@ -37,7 +37,7 @@ export function MessageSwitch(): React.ReactElement {
       return <DismissableMessage message={MINT_SUCCESS_MESSAGE} />
     }
     case Messages.MintNotLive: {
-      return <div> Mint not yet live</div>
+      return <div className="mint-not-live-wrapper"> Mint not yet live</div>
     }
     default: {
       return (

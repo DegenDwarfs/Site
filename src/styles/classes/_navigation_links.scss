@@ -13,9 +13,4 @@
 
 .header-links {
   z-index: var(--z-low);
-
-  @media (max-width: $smallScreen) {
-    display: flex;
-    flex-direction: column;
-  }
 }
