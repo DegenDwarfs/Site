@@ -7,7 +7,6 @@ import Web3 from "web3";
 import {
   MINT_FAILED_MESSAGE,
   MINT_SUCCESS_MESSAGE,
-  NETWORK_NAME,
   MINT_IN_PROGRESS,
   ERROR_CODE_TX_REJECTED_BY_USER,
   MINT_BUTTON_SOLD_OUT_MESSAGE,
@@ -17,7 +16,6 @@ import {
 import TokenArtifact from "../contracts/IDegenDwarfs.json";
 
 import {
-  NETWORK_ID, 
   CONTRACT_ADDRESS
 } from "../common/configs";
 
@@ -243,13 +241,13 @@ export class DappContextProvider extends Component<unknown, iDappState> {
     }
 
     // valid network
-    if (window.ethereum.networkVersion === NETWORK_ID) {
+    if (window.ethereum.networkVersion === process.env.REACT_APP_NETWORK_ID) {
       return true;
     }
 
     this.setState({ 
       messageStatus: Messages.NetworkError,
-      errorMessage: `Connect Metamask to:\n ${NETWORK_NAME}`
+      errorMessage: `Connect Metamask to:\n ${process.env.REACT_APP_NETWORK_NAME}`
     });
 
     return false;

@@ -3,7 +3,7 @@ import React, { useState } from "react";
 import { NavigationButton } from "../buttons/NavigationButtons";
 import background from "../../resources/images/cave_landscape.png";
 import background_portrait from "../../resources/images/cave_portrait.png";
-import door from "../../resources/images/door.png";
+import door from "../../resources/images/door.gif";
 import brazier from "../../resources/images/brazier.png";
 import flame from "../../resources/images/flame.gif";
 import { FormSwitch } from "../forms/FormSwitch";

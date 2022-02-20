@@ -7,8 +7,7 @@ export const urlBase = new URL("https://www.degendwarfs.io/");
 // export const urlWebpage = new URL(`${webpagePath}/`, urlBase);
 
 import contractAddress from "../contracts/contract-address.json";
-export { contractAddress };
-
 export const CONTRACT_ADDRESS = contractAddress.IDegenDwarfs;
 
-export const NETWORK_ID = '1'; // Ethereum Mainnet = 1 // Ftm Opera = 250 // Localhost = 1337
+export const CRYPTO_CURRENCY_NAME = "Ethereum";
+export const CRYPTO_CURRENCY_TICKER = "ETH";

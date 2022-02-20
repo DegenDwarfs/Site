@@ -1,7 +1,6 @@
 import React from "react";
 import { DappContext } from "../../contexts/DappContext";
 import { 
-  CRYPTO_CURRENCY_TICKER,
   MINT_FORM_TITLE,
   MINT_QUANTITY_HELPER_MESSAGE,
   MINT_QUANTITY_MIN,
@@ -11,6 +10,7 @@ import {
 import { ModalWrapper } from "../wrappers/ModalWrapper";
 import { iFormControls } from "../../common/types";
 import scroll from "../../resources/images/blank_scroll.png";
+import { CRYPTO_CURRENCY_TICKER } from "../../common/configs";
 
 export function MintForm(props: iFormControls): React.ReactElement {
   const { 

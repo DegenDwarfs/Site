@@ -10,12 +10,6 @@ export const MARKETPLACE_URL = "https://nftkey.app/ftm";
 
 import CRYPTO_CURRENCY_SYMBOL from "../resources/logos/eth-logo.svg";
 
-// TODO: lump these into an object/map so I can easily swap between FTM/Localhost/etc.
-export const CRYPTO_CURRENCY_NAME = "Ethereum";
-export const CRYPTO_CURRENCY_TICKER = "ETH";
-
-export const NETWORK_NAME = "Ethereum Mainnet";
-
 export const MINT_FORM_TITLE = "Delve with the Dwarves!";
 
 export const MINT_QUANTITY_MIN = 1;
