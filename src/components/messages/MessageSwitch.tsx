@@ -30,14 +30,19 @@ export function MessageSwitch(): React.ReactElement {
         </div>
       )
     }
-    case Messages.WalletConnected: {
-      return <WalletConnected />
-    }
     case Messages.TransactionSuccess: {
       return <DismissableMessage message={MINT_SUCCESS_MESSAGE} />
     }
     case Messages.MintNotLive: {
       return <div className="mint-not-live-wrapper"> Mint not yet live</div>
+    }
+    case Messages.MintSoldOut: {
+      return <div className="mint-not-live-wrapper"> Mint sold out</div>
+    }
+    case Messages.MintLive:
+    case Messages.NotWhiteListed:
+    case Messages.WalletConnected: {
+      return <WalletConnected />
     }
     default: {
       return (

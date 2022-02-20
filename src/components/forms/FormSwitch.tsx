@@ -7,10 +7,12 @@ import { WarningMessage } from "./WarningMessage";
 
 export function FormSwitch(props: iFormControls): React.ReactElement {
   const { messageStatus } = useContext(DappContext);
-  console.log('messageStatus:=', messageStatus)
+
   switch(messageStatus){
     case Messages.MintNotLive:
     case Messages.ContractError:
+    case Messages.NotWhiteListed:
+    case Messages.MintSoldOut:
     case Messages.WalletDisconnected: {
       return <WarningMessage {...props} />
     }

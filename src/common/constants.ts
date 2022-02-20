@@ -13,7 +13,7 @@ import CRYPTO_CURRENCY_SYMBOL from "../resources/logos/eth-logo.svg";
 export const MINT_FORM_TITLE = "Delve with the Dwarves!";
 
 export const MINT_QUANTITY_MIN = 1;
-export const MINT_QUANTITY_MAX = 20;
+export const MINT_QUANTITY_MAX = 10;
 
 const MINT_START_NICKNAME = "Mint";
 const MINT_END_NICKNAME = "Mint";
@@ -47,6 +47,7 @@ export const MINT_BUTTON_NOT_LIVE_MESSAGE = "Mint not live";
 export const MINT_BUTTON_SOLD_OUT_MESSAGE = "The mint has sold out!";
 export const MINT_BUTTON_PROCEED_MESSAGE = "Click to mint";
 export const MINT_BUTTON_NO_WALLET_MESSAGE = "Oy! Connect yer wallet to mint...";
+export const MINT_BUTTON_NOT_WHITELISTED_MESSAGE = "You are not on the shortlist!";
 
 export const MINT_FAILED_MESSAGE = "Mint attempt failed";
 export const MINT_SUCCESS_MESSAGE = "Mint Completed Successfully";
@@ -66,5 +67,8 @@ export enum Messages {
   TransactionError = "TransactionError",
   TransactionSuccess = "TransactionSuccess",
   TransactionPending = "TransactionPending",
-  MintNotLive = "MintNotLive"
+  MintLive = "MintLive",
+  MintNotLive = "MintNotLive",
+  NotWhiteListed = "NotWhiteListed",
+  MintSoldOut = "MintSoldOut",
 }

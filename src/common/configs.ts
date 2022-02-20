@@ -7,7 +7,7 @@ export const urlBase = new URL("https://www.degendwarfs.io/");
 // export const urlWebpage = new URL(`${webpagePath}/`, urlBase);
 
 import contractAddress from "../contracts/contract-address.json";
-export const CONTRACT_ADDRESS = contractAddress.IDegenDwarfs;
+export const CONTRACT_ADDRESS = contractAddress.DegenDwarfs;
 
 export const CRYPTO_CURRENCY_NAME = "Ethereum";
 export const CRYPTO_CURRENCY_TICKER = "ETH";

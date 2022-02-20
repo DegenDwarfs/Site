@@ -11,9 +11,11 @@ import {
   ERROR_CODE_TX_REJECTED_BY_USER,
   MINT_BUTTON_SOLD_OUT_MESSAGE,
   Messages,
+  MINT_BUTTON_NOT_WHITELISTED_MESSAGE,
+  MINT_BUTTON_NOT_LIVE_MESSAGE,
 } from "../common/constants";
 
-import TokenArtifact from "../contracts/IDegenDwarfs.json";
+import TokenArtifact from "../contracts/DegenDwarfs.json";
 
 import {
   CONTRACT_ADDRESS
@@ -25,9 +27,14 @@ const dappStateInitial = {
   userAddress: undefined, // The user's address and balance
   userBalance: 0,
 
-  txBeingSent: undefined, // The ID of transactions being sent
-  errorMessage: undefined,
-  messageStatus: Messages.MintNotLive, // was WalletDisconnected
+  txBeingSent: undefined, // The ID of transactions being sent // TODO?: Use this
+  errorMessage: undefined, // TODO? - Rework this... combine error/Warning messages?
+  warningMessage: "Mint Not Yet Live", //"Connect Wallet", //TODO: Swap this back once Contract deployed
+  messageStatus: Messages.MintNotLive, // Messages.WalletDisconnected //TODO: Swap this back once Contract deployed
+
+  wlStartTime: undefined,
+  whitelistMints: 0,
+  whitelistMaxMints: 2,
 
   startTime: undefined,
   endTime: undefined,
@@ -44,16 +51,12 @@ const dappStateInitial = {
   mintSubmit: false,
   mintQuantity: 0,
 
-  disableMintButton: true,
-  warningMessage: "Mint Not Live", // Was "Connect Wallet"
-
   connectWallet: noOp,
   disconnectWallet: noOp,
   dismissMessage: noOp,
   setDisplayMintForm: noOp,
   setMintSubmit: noOp,
   setMintQuantity: noOp,
-  setDisableMintButton: noOp,
   setWarningMessage: noOp,
 };
 
@@ -64,6 +67,10 @@ interface iDappState {
   txBeingSent: string | undefined, // The ID of transactions being sent  errorMessage: string | undefined,
   errorMessage: string | undefined,
   messageStatus: Messages | undefined,
+
+  wlStartTime: Date | undefined,
+  whitelistMints: number,
+  whitelistMaxMints: number,
 
   startTime: Date | undefined,
   endTime: Date | undefined,
@@ -80,7 +87,6 @@ interface iDappState {
   mintSubmit: boolean,
   mintQuantity: number,
 
-  disableMintButton: boolean,
   warningMessage: string | undefined,
 
   connectWallet: () => void,
@@ -89,7 +95,7 @@ interface iDappState {
   setDisplayMintForm: (isOpen: boolean) => void,
   setMintSubmit: (submitted: boolean, claimDiscount: boolean) => void,
   setMintQuantity: (mintQuantity: number) => void,
-  setDisableMintButton: (disableMintButton: boolean) => void,
+  // setDisableMintButton: (disableMintButton: boolean) => void,
   setWarningMessage: (warningMessage: string | undefined) => void,
 }
 
@@ -118,7 +124,6 @@ export class DappContextProvider extends Component<unknown, iDappState> {
         setDisplayMintForm: this.setDisplayMintForm,
         setMintSubmit: this.setMintSubmit,
         setMintQuantity: this.setMintQuantity,
-        setDisableMintButton: this.setDisableMintButton,
         setWarningMessage: this.setWarningMessage,
         } } 
       >
@@ -132,13 +137,12 @@ export class DappContextProvider extends Component<unknown, iDappState> {
     const ethereumDefined =  ethers !== undefined;
 
     const messageStatus = ethereumDefined
-      ? Messages.MintNotLive //Messages.WalletDisconnected 
+      ? Messages.MintNotLive //Messages.WalletDisconnected  //TODO: Swap this back once Contract deployed
       : Messages.WalletMissing;
     
     if(ethereumDefined){
       this.setState({ 
         messageStatus,
-        disableMintButton: !ethereumDefined
       }
         , () => {
           this._checkNetwork();
@@ -165,7 +169,7 @@ export class DappContextProvider extends Component<unknown, iDappState> {
   _initialize(userAddress: string | undefined): void {
     this.setState({
       userAddress,
-      disableMintButton: userAddress === undefined ? true : false,
+      messageStatus: userAddress === undefined ? Messages.WalletDisconnected : Messages.WalletConnected,
     }, async () => {
       if(this._checkNetwork() && userAddress !== undefined){
         // must await on this, otherwise polling will start before intialization is complete, and contract defined
@@ -180,13 +184,9 @@ export class DappContextProvider extends Component<unknown, iDappState> {
   }
 
   setMintSubmit = (submitted: boolean, claimDiscount: boolean): void => {
-    const { disableMintButton } = this.state;
     this.setState({
       mintSubmit: submitted,
       displayMintForm: false,
-      // if mintButton already disabled, leave it that way.
-      // otherwise on submit disable (because input should be reset to 0), on cancel don't disable
-      disableMintButton: disableMintButton ? disableMintButton : submitted, 
     }
       , () => {
       if(submitted){
@@ -194,7 +194,6 @@ export class DappContextProvider extends Component<unknown, iDappState> {
           messageStatus: Messages.TransactionPending
         })
 
-        // TODO? - Rework this... clean up error messages on button clicks specifically
         this.setWarningMessage(MINT_IN_PROGRESS);
 
         if( claimDiscount ) {
@@ -210,10 +209,6 @@ export class DappContextProvider extends Component<unknown, iDappState> {
     this.setState({
       mintQuantity
     })
-  }
-
-  setDisableMintButton = (disableMintButton: boolean): void => {
-    this.setState({ disableMintButton });
   }
 
   setWarningMessage = (warningMessage: string | undefined): void => {
@@ -256,8 +251,12 @@ export class DappContextProvider extends Component<unknown, iDappState> {
   connectWallet = async (): Promise<void> => {
     // It returns a promise that will resolve to the user's address.
     let userAddress = undefined;
+
+    if (!this._checkNetwork()) {
+      return;
+    }
+
     try {
-      await window.ethereum.enable();
       [userAddress] = await window.ethereum.request({ method: 'eth_requestAccounts' });
     } catch (err: any) {
       if( err.code === -32002 ) {
@@ -267,10 +266,6 @@ export class DappContextProvider extends Component<unknown, iDappState> {
         })
       }
       return
-    }
-
-    if (!this._checkNetwork()) {
-      return;
     }
 
     this.web3 = new Web3(window.ethereum);
@@ -319,53 +314,87 @@ export class DappContextProvider extends Component<unknown, iDappState> {
     let mintDiscount = 0;
     let totalMinted = 0;
     let maxSupply = 0;
+    let startTime;
+    let wlStartTime;
+    let whitelistMints = 0;
 
     if( this._contract !== undefined ){
       try {  
-        mintPrice = parseFloat(Web3.utils.fromWei((await this._contract.getNFTPrice()).toString()));
+        mintPrice = parseFloat(Web3.utils.fromWei((await this._contract.mintPrice()).toString()));
         totalMinted = parseFloat( await this._contract._tokenIds());
-        maxSupply = parseFloat(await this._contract.MAX_SUPPLY());
+        maxSupply = parseFloat(await this._contract.maxSupply());
+        startTime = new Date(parseFloat(await this._contract.mintStart())* 1000);
+        wlStartTime = new Date(parseFloat(await this._contract.whitelistStart())* 1000);
       } catch (err) {
         console.error("Error retrieving contract data. Contract might not be deployed. Error:\n", err)
         // this is error when metamask locked
         // Error: unknown account #0 (operation="getAddress", code=UNSUPPORTED_OPERATION, version=providers/5.5.0)
         this.setState({ 
-          disableMintButton: true,
           errorMessage: "Error connecting to contract",
           warningMessage: "Error Connecting to contract",
           messageStatus: Messages.ContractError,
+          startTime: startTime,
+          wlStartTime,
+          whitelistMints
         });
         return;
       }
 
       if( userAddress ) {
         try {
-          mintDiscount = parseFloat(Web3.utils.fromWei((await this._contract.getDiscount(userAddress)).toString()));
+          mintDiscount = parseFloat(Web3.utils.fromWei((await this._contract._discount(userAddress)).toString()));
+          whitelistMints = parseInt( await this._contract._whitelist(userAddress));
         } catch (err) {
-          console.warn("Get discounts failed with error:\n", err);
+          console.warn("Get discounts/shortlist failed with error:\n", err);
         }
       }
     }
 
-    let disableMint;
     let warningMessage;
+    let messageStatus;
+
+    const today = new Date();
 
     if(maxSupply - totalMinted <= 0) {
-      disableMint = true;
+      // mint sold out
+      messageStatus = Messages.MintSoldOut;
       warningMessage = MINT_BUTTON_SOLD_OUT_MESSAGE;
     } else if ( userAddress ) {
-      disableMint = false;
+      if( wlStartTime && wlStartTime >= today){
+        // whitelist is defined, but hasn't happened yet
+        messageStatus = Messages.MintNotLive;
+        warningMessage = MINT_BUTTON_NOT_LIVE_MESSAGE;
+      } else {
+        // whitelist has started
+        if( startTime && startTime <= today ) {
+          // public mint has started... therefore WL info doesn't matter any more
+          messageStatus = Messages.MintLive
+          warningMessage = undefined;
+        } else if (whitelistMints <= 0) {
+          // public mint hasn't started, but no more whitelist mints remaining for this
+          warningMessage = MINT_BUTTON_NOT_WHITELISTED_MESSAGE;
+          messageStatus = Messages.NotWhiteListed;
+        } else {
+          // whitelist mint has started, public mint has not started
+          messageStatus = Messages.MintLive;
+          warningMessage = undefined;
+        }
+      }
     } else {
-      disableMint = true;
+      // not sold out, but userAddress not defined
+      messageStatus = Messages.WalletDisconnected;
+      warningMessage = "Wallet not connected";
     }
 
     this.setState({
-      disableMintButton: disableMint,
       warningMessage,
       totalMinted,
       maxSupply,
       mintDiscount,
       mintPrice,
+      messageStatus,
+      startTime,
+      wlStartTime
     });
   }
 
@@ -393,7 +422,7 @@ export class DappContextProvider extends Component<unknown, iDappState> {
       const mintCost = mintQuantity*parseFloat(Web3.utils.toWei(mintPrice.toString(), 'ether')) ;
 
       try{
-        await this._contract.purchase(mintQuantity, { value: mintCost.toString() });
+        await this._contract.claim(mintQuantity, { value: mintCost.toString() });
         this._claimSuccess();
       } catch (err){
         this._claimError(err)
@@ -432,7 +461,6 @@ export class DappContextProvider extends Component<unknown, iDappState> {
     this.setState({ 
       errorMessage,
       messageStatus: Messages.TransactionError,
-      disableMintButton: false,
       mintQuantity: 0,
       mintSubmit: false,
       warningMessage: undefined,

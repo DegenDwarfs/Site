@@ -4,13 +4,24 @@
   "private": true,
   "homepage": "/",
   "scripts": {
-    "start": "react-scripts start",
-    "start:localhost": "env-cmd -e localhost npm run start",
-    "start:ethereum": "env-cmd -e ethereum npm run start",
-    "start:rinkeby": "env-cmd -e rinkeby npm run start",
+
+    "start:localhost": "env-cmd -e localhost react-scripts start",
+    "build:localhost:linux": "env-cmd -e localhost npm run build:linux",
+    "build:localhost:windows": "env-cmd -e localhost npm run build:windows",
+
+    "start:ethereum": "env-cmd -e ethereum react-scripts start",
+    "build:ethereum:linux": "env-cmd -e ethereum npm run build:linux",
+    "build:ethereum:windows": "env-cmd -e ethereum npm run build:windows",
+
+    "start:rinkeby": "env-cmd -e rinkeby react-scripts start",
+    "build:rinkeby:linux": "env-cmd -e rinkeby npm run build:linux",
+    "build:rinkeby:windows": "env-cmd -e rinkeby npm run build:windows",
+
+    "start:old": "react-scripts start",
     "build:old": "react-scripts build",
     "build:linux": "GENERATE_SOURCEMAP=false react-scripts build",
     "build:windows": "set \"GENERATE_SOURCEMAP=false\" && react-scripts build",
+  
     "lint": "eslint . --ext .ts,.tsx",
     "lint:fix": "npm run lint --fix",
     "stylelint": "npx stylelint **/*.scss",

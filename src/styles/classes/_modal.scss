@@ -44,7 +44,7 @@
 
 .scroll-img {
   position: absolute;
-  height: 70vh;
+  height: 85vh;
   left: 50%;
   transform: translate(-50%, 0);
 }
@@ -55,7 +55,7 @@
   color: var(--text-color-two);
   border: none;
 
-  width: calc(100% - 5vw);
+  // width: calc(100% - 5vw);
   margin: auto;
   margin-top: 12vh;
   display: flex;
@@ -82,7 +82,7 @@
   .row {
     z-index: var(--z-med);
     display: flex;
-    padding-top: 2rem;
+    padding-top: 1rem;
     flex-direction: row;
     justify-content: center;
   }
@@ -107,7 +107,7 @@
   }
 
   .message {
-    padding-bottom: 0.5rem;
+    padding-bottom: 2rem;
   }
 
   .warning-message {
@@ -119,6 +119,7 @@
     background-color: var(--input-color);
     border-width: 2px;
     text-align: center;
+    border-radius: 2rem;
   }
 
   .count-label {
@@ -126,6 +127,9 @@
     padding-right: 0.2rem;
     margin-top: auto;
     margin-bottom: auto;
+    width: 10rem;
+    margin: auto;
+    font-size: 3.5vh;
   }
 
   .buttons-wrapper {
@@ -139,5 +143,22 @@
     background-color: var(--button-color);
     margin-left: 0.5rem;
     margin-right: 0.5rem;
+  }
+}
+
+
+@media (max-width: $mediumScreen) {
+  .modal{ 
+    width: 70%;
+    font-size: 3vh;
+  }
+
+  .scroll-img {
+    width: 95vw;
+  }
+
+  .multiple .message {
+    width: 65%;
+    margin: auto;
   }
 }

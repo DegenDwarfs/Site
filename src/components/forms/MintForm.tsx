@@ -4,8 +4,8 @@ import {
   MINT_FORM_TITLE,
   MINT_QUANTITY_HELPER_MESSAGE,
   MINT_QUANTITY_MIN,
-  MINT_QUANTITY_MAX,
-  CRYPTO_CURRENCY_SYMBOL
+  CRYPTO_CURRENCY_SYMBOL,
+  MINT_QUANTITY_MAX
 } from "../../common/constants";
 import { ModalWrapper } from "../wrappers/ModalWrapper";
 import { iFormControls } from "../../common/types";
@@ -14,15 +14,36 @@ import { CRYPTO_CURRENCY_TICKER } from "../../common/configs";
 
 export function MintForm(props: iFormControls): React.ReactElement {
   const { 
-    disableMintButton,
     mintDiscount,
     mintPrice,
     mintQuantity,
+    startTime,
+    wlStartTime,
+    whitelistMaxMints,
     totalMinted,
     maxSupply,
     setMintQuantity,
     setMintSubmit
   } = React.useContext(DappContext);
+
+
+  function getMintMax(): number {
+    const today = new Date();
+
+    if( wlStartTime !== undefined && wlStartTime < today){
+      // wl open
+      if (startTime !== undefined && startTime < today){
+        // public also open
+        return MINT_QUANTITY_MAX;
+      } else {
+        // should only be able to get here if WL mints remain
+        return whitelistMaxMints;
+      }
+    }
+    // shouldn't be able to get here if Public mint not live, and WL mints don't remain
+    // see DappContext logic in getTokenData
+    return 0;
+  }
 
   function onSubmit(isFreeClaim: boolean, event: React.FormEvent): void {
     event.preventDefault();
@@ -36,11 +57,22 @@ export function MintForm(props: iFormControls): React.ReactElement {
     setMintSubmit(false, false);
   }
 
-  function mintDiscountMessage(): React.ReactElement {
-    if( mintDiscount <= 0 ){
-      return <div className="claim-free message"> Sorry, you have no discount: </div>
+  function renderDiscount(): React.ReactElement {
+    if( mintDiscount > 0 ){
+      return (
+        <div className="row">
+          <div className="claim-free message"> You have a {mintDiscount*100}% discount: </div>
+          <button
+            className={"claim-free"}
+            onClick={(e): void => onSubmit(true, e) }
+            disabled={ mintDiscount <= 0 }
+            >
+            Claim Discounted
+          </button>
+        </div>
+      )
     }
-    return  <div className="claim-free message"> You have a {mintDiscount*100}% discount: </div>
+    return <></>
   }
 
   return(
@@ -58,16 +90,7 @@ export function MintForm(props: iFormControls): React.ReactElement {
         <div className="title">
           {MINT_FORM_TITLE}
         </div>
-        <div className="row">
-            {mintDiscountMessage()}
-            <button
-              className={"claim-free"}
-              onClick={(e): void => onSubmit(true, e) }
-              disabled={ mintDiscount <= 0 }
-              >
-              Claim Discounted
-            </button>
-        </div>
+        {renderDiscount()}
         <div className="row">
           <div className="multiple wrapper">
             <div className="multiple message">
@@ -79,14 +102,14 @@ export function MintForm(props: iFormControls): React.ReactElement {
                 className="count-input"
                 type="number"
                 min={MINT_QUANTITY_MIN}
-                max={MINT_QUANTITY_MAX}
+                max={getMintMax()}
                 step={1}
                 title={MINT_QUANTITY_HELPER_MESSAGE}
                 value={mintQuantity}
                 onChange={ (e): void => { setMintQuantity(e.currentTarget.valueAsNumber) }}
                 />
                 <div className="count-label" > 
-                  = {mintQuantity * mintPrice} {CRYPTO_CURRENCY_TICKER} 
+                  = {Math.round(mintQuantity * mintPrice *1000)/1000} {CRYPTO_CURRENCY_TICKER} 
                 </div>
                 <img 
                     className={"crypto-symbol"}
@@ -104,7 +127,7 @@ export function MintForm(props: iFormControls): React.ReactElement {
         <div className="row">
           <div className="buttons-wrapper">
             <button
-              disabled={ disableMintButton || mintQuantity === 0 }
+              disabled={ mintQuantity === 0 }
               className={"submit"}
               type="submit"
               >

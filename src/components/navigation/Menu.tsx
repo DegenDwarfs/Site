@@ -14,7 +14,6 @@ const Menu = (props: NavigationProps): React.ReactElement => {
   const [open, setOpen] = useState<boolean>(false);
   const node = useRef<HTMLDivElement>(null);
   const close = (name: string ): void =>  {
-    console.log('Success - name:', name)
     setOpen(false);
     props.buttonClicked(name);
   }

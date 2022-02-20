@@ -44,7 +44,7 @@ export function Mint(props: NavigationProps): React.ReactElement {
         id="door-img"
         alt="door-img"
         src={door}
-        onClick={ ():void => { console.log('Mint Door Clicked'); setShowForm(true); } }
+        onClick={ ():void => { setShowForm(true); } }
       />
       <FormSwitch 
         showForm={showForm} 
