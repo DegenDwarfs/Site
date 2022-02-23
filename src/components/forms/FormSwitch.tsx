@@ -9,16 +9,16 @@ export function FormSwitch(props: iFormControls): React.ReactElement {
   const { messageStatus } = useContext(DappContext);
 
   switch(messageStatus){
+    case Messages.MintLive: {
+      return <MintForm {...props} />
+    }
     case Messages.MintNotLive:
     case Messages.ContractError:
     case Messages.NotWhiteListed:
     case Messages.MintSoldOut:
-    case Messages.WalletDisconnected: {
+    case Messages.WalletDisconnected:
+    default: {
       return <WarningMessage {...props} />
     }
-    default: {
-      return <MintForm {...props} />
-    }
-
   }
 }

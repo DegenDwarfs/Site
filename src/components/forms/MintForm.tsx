@@ -19,7 +19,7 @@ export function MintForm(props: iFormControls): React.ReactElement {
     mintQuantity,
     startTime,
     wlStartTime,
-    whitelistMaxMints,
+    whitelistMints,
     totalMinted,
     maxSupply,
     setMintQuantity,
@@ -37,7 +37,7 @@ export function MintForm(props: iFormControls): React.ReactElement {
         return MINT_QUANTITY_MAX;
       } else {
         // should only be able to get here if WL mints remain
-        return whitelistMaxMints;
+        return whitelistMints;
       }
     }
     // shouldn't be able to get here if Public mint not live, and WL mints don't remain

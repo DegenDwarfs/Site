@@ -29,12 +29,11 @@ const dappStateInitial = {
 
   txBeingSent: undefined, // The ID of transactions being sent // TODO?: Use this
   errorMessage: undefined, // TODO? - Rework this... combine error/Warning messages?
-  warningMessage: "Mint Not Yet Live", //"Connect Wallet", //TODO: Swap this back once Contract deployed
-  messageStatus: Messages.MintNotLive, // Messages.WalletDisconnected //TODO: Swap this back once Contract deployed
+  warningMessage: "Connect Wallet",
+  messageStatus: Messages.WalletDisconnected,
 
   wlStartTime: undefined,
   whitelistMints: 0,
-  whitelistMaxMints: 2,
 
   startTime: undefined,
   endTime: undefined,
@@ -70,7 +69,6 @@ interface iDappState {
 
   wlStartTime: Date | undefined,
   whitelistMints: number,
-  whitelistMaxMints: number,
 
   startTime: Date | undefined,
   endTime: Date | undefined,
@@ -95,7 +93,6 @@ interface iDappState {
   setDisplayMintForm: (isOpen: boolean) => void,
   setMintSubmit: (submitted: boolean, claimDiscount: boolean) => void,
   setMintQuantity: (mintQuantity: number) => void,
-  // setDisableMintButton: (disableMintButton: boolean) => void,
   setWarningMessage: (warningMessage: string | undefined) => void,
 }
 
@@ -137,7 +134,7 @@ export class DappContextProvider extends Component<unknown, iDappState> {
     const ethereumDefined =  ethers !== undefined;
 
     const messageStatus = ethereumDefined
-      ? Messages.MintNotLive //Messages.WalletDisconnected  //TODO: Swap this back once Contract deployed
+      ? Messages.WalletDisconnected
       : Messages.WalletMissing;
     
     if(ethereumDefined){
@@ -306,6 +303,7 @@ export class DappContextProvider extends Component<unknown, iDappState> {
       messageStatus: userAddress ? Messages.WalletConnected : undefined,
       errorMessage: undefined
     });
+    this._getTokenData();
   }
 
   async _getTokenData(): Promise<void> {
@@ -394,7 +392,8 @@ export class DappContextProvider extends Component<unknown, iDappState> {
       mintPrice,
       messageStatus,
       startTime,
-      wlStartTime
+      wlStartTime,
+      whitelistMints
     });
   }
 
@@ -427,16 +426,18 @@ export class DappContextProvider extends Component<unknown, iDappState> {
       } catch (err){
         this._claimError(err)
       }
-      
     }
     this.setState({ mintSubmit: false });
+    setTimeout( () => {
+      this._getTokenData();
+    }, 10000);
   }
 
   _claimSuccess(): void {
     this.setState({
       mintQuantity: 0,
       mintSubmit: false,
-      warningMessage: undefined,
+      warningMessage: "Mint Successful",
       errorMessage: MINT_SUCCESS_MESSAGE,
       messageStatus: Messages.TransactionSuccess,
     })
@@ -463,7 +464,7 @@ export class DappContextProvider extends Component<unknown, iDappState> {
       messageStatus: Messages.TransactionError,
       mintQuantity: 0,
       mintSubmit: false,
-      warningMessage: undefined,
+      warningMessage: errorMessage,
     });
   }
 

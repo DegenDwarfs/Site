@@ -5,9 +5,10 @@ import scroll from "../../resources/images/blank_scroll.png";
 import { iFormControls } from "../../common/types";
 
 export function WarningMessage(props: iFormControls): React.ReactElement {
-  const { warningMessage } = React.useContext(DappContext);
+  const { warningMessage, dismissMessage } = React.useContext(DappContext);
 
   function onOk(): void {
+    dismissMessage();
     props.setShowForm(false);
   }
 
