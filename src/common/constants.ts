@@ -48,11 +48,13 @@ export const MINT_BUTTON_SOLD_OUT_MESSAGE = "The mint has sold out!";
 export const MINT_BUTTON_PROCEED_MESSAGE = "Click to mint";
 export const MINT_BUTTON_NO_WALLET_MESSAGE = "Oy! Connect yer wallet to mint...";
 export const MINT_BUTTON_NOT_WHITELISTED_MESSAGE = "You are not on the shortlist!";
+export const WALLET_DISCONNECTED_MESSAGE = "Wallet not connected";
 
 export const MINT_FAILED_MESSAGE = "Mint attempt failed";
 export const MINT_SUCCESS_MESSAGE = "Mint Completed Successfully";
 
 export const METAMASK_MISSING_MESSAGE = "You gotta install Metamask first ";
+export const WRONG_NETWORK_MESSAGE = `Connect Metamask to:\n ${process.env.REACT_APP_NETWORK_NAME}`
 
 export const MINT_QUANTITY_HELPER_MESSAGE = `Enter a number between ${MINT_QUANTITY_MIN}-${MINT_QUANTITY_MAX}`;
 

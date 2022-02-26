@@ -13,6 +13,9 @@ import {
   Messages,
   MINT_BUTTON_NOT_WHITELISTED_MESSAGE,
   MINT_BUTTON_NOT_LIVE_MESSAGE,
+  WALLET_DISCONNECTED_MESSAGE,
+  WRONG_NETWORK_MESSAGE,
+  METAMASK_MISSING_MESSAGE,
 } from "../common/constants";
 
 import TokenArtifact from "../contracts/DegenDwarfs.json";
@@ -136,15 +139,14 @@ export class DappContextProvider extends Component<unknown, iDappState> {
     const messageStatus = ethereumDefined
       ? Messages.WalletDisconnected
       : Messages.WalletMissing;
-    
+
+    this.setState({ 
+      messageStatus,
+    });
+
     if(ethereumDefined){
-      this.setState({ 
-        messageStatus,
-      }
-        , () => {
-          this._checkNetwork();
-        } 
-      );
+      this.web3 = new Web3(window.ethereum);
+      this._checkNetwork();
   
       ethers.on("chainChanged", () => {
         this._stopPollingData();
@@ -168,7 +170,7 @@ export class DappContextProvider extends Component<unknown, iDappState> {
       userAddress,
       messageStatus: userAddress === undefined ? Messages.WalletDisconnected : Messages.WalletConnected,
     }, async () => {
-      if(this._checkNetwork() && userAddress !== undefined){
+      if(await this._checkNetwork() && userAddress !== undefined){
         // must await on this, otherwise polling will start before intialization is complete, and contract defined
         await this._intializeEthers(); 
         this._startPollingData();
@@ -225,23 +227,30 @@ export class DappContextProvider extends Component<unknown, iDappState> {
   }
 
   // This method checks if Metamask selected network is Localhost:8545 
-  _checkNetwork(): boolean {
+  async _checkNetwork(): Promise<boolean> {
     const { messageStatus } = this.state;
 
-    if(messageStatus === Messages.WalletMissing) {
+    if( this.web3 ) {
+      if ((await this.web3.eth.net.getId()).toString() === process.env.REACT_APP_NETWORK_ID) {
+        console.log('validNetwork')
+        return true;
+      }
+      if(messageStatus === Messages.WalletMissing) {
+        return false;
+      }
+      
+    } else {
+      this.setState({
+        messageStatus: Messages.WalletMissing,
+        errorMessage: METAMASK_MISSING_MESSAGE
+      })
       return false;
-    }
-
-    // valid network
-    if (window.ethereum.networkVersion === process.env.REACT_APP_NETWORK_ID) {
-      return true;
     }
 
     this.setState({ 
       messageStatus: Messages.NetworkError,
-      errorMessage: `Connect Metamask to:\n ${process.env.REACT_APP_NETWORK_NAME}`
+      errorMessage: WRONG_NETWORK_MESSAGE
     });
-
     return false;
   }
 
@@ -265,7 +274,6 @@ export class DappContextProvider extends Component<unknown, iDappState> {
       return
     }
 
-    this.web3 = new Web3(window.ethereum);
     const userBalance = parseFloat(this.web3.utils.fromWei(await this.web3.eth.getBalance(userAddress), 'ether'));
     
     this.setState({ 
@@ -298,16 +306,17 @@ export class DappContextProvider extends Component<unknown, iDappState> {
   }
 
   dismissMessage = (): void => {
-    const { userAddress } = this.state;
+    // const { userAddress } = this.state;
     this.setState({ 
-      messageStatus: userAddress ? Messages.WalletConnected : undefined,
-      errorMessage: undefined
+      // messageStatus: userAddress ? Messages.WalletConnected : Messages.WalletDisconnected,
+      // errorMessage: undefined
     });
     this._getTokenData();
   }
 
   async _getTokenData(): Promise<void> {
-    const { userAddress } = this.state
+    const { userAddress } = this.state;
+    let { warningMessage, messageStatus } = this.state;
     let mintPrice = 0;
     let mintDiscount = 0;
     let totalMinted = 0;
@@ -315,6 +324,7 @@ export class DappContextProvider extends Component<unknown, iDappState> {
     let startTime;
     let wlStartTime;
     let whitelistMints = 0;
+    const today = new Date();
 
     if( this._contract !== undefined ){
       try {  
@@ -327,15 +337,16 @@ export class DappContextProvider extends Component<unknown, iDappState> {
         console.error("Error retrieving contract data. Contract might not be deployed. Error:\n", err)
         // this is error when metamask locked
         // Error: unknown account #0 (operation="getAddress", code=UNSUPPORTED_OPERATION, version=providers/5.5.0)
+        messageStatus = Messages.ContractError
+        warningMessage = "Error Connecting to contract."
         this.setState({ 
-          errorMessage: "Error connecting to contract",
-          warningMessage: "Error Connecting to contract",
-          messageStatus: Messages.ContractError,
-          startTime: startTime,
+          errorMessage: warningMessage,
+          warningMessage,
+          messageStatus,
+          startTime,
           wlStartTime,
           whitelistMints
         });
-        return;
       }
 
       if( userAddress ) {
@@ -345,43 +356,45 @@ export class DappContextProvider extends Component<unknown, iDappState> {
         } catch (err) {
           console.warn("Get discounts/shortlist failed with error:\n", err);
         }
-      }
-    }
-
-    let warningMessage;
-    let messageStatus;
-
-    const today = new Date();
-
-    if(maxSupply - totalMinted <= 0) {
-      // mint sold out
-      messageStatus = Messages.MintSoldOut;
-      warningMessage = MINT_BUTTON_SOLD_OUT_MESSAGE;
-    } else if ( userAddress ) {
-      if( wlStartTime && wlStartTime >= today){
-        // whitelist is defined, but hasn't happened yet
-        messageStatus = Messages.MintNotLive;
-        warningMessage = MINT_BUTTON_NOT_LIVE_MESSAGE;
-      } else {
-        // whitelist has started
-        if( startTime && startTime <= today ) {
-          // public mint has started... therefore WL info doesn't matter any more
-          messageStatus = Messages.MintLive
-          warningMessage = undefined;
-        } else if (whitelistMints <= 0) {
-          // public mint hasn't started, but no more whitelist mints remaining for this
-          warningMessage = MINT_BUTTON_NOT_WHITELISTED_MESSAGE;
-          messageStatus = Messages.NotWhiteListed;
-        } else {
-          // whitelist mint has started, public mint has not started
-          messageStatus = Messages.MintLive;
-          warningMessage = undefined;
+      } else if(messageStatus !== Messages.ContractError) {
+        if (maxSupply - totalMinted <= 0) {
+        console.log("sold out?")
+        // mint sold out
+        messageStatus = Messages.MintSoldOut;
+        warningMessage = MINT_BUTTON_SOLD_OUT_MESSAGE;
+        } else if ( userAddress ) {
+          console.log('userAddress defined')
+          if( wlStartTime && wlStartTime >= today){
+            console.log("wl not live")
+            // whitelist is defined, but hasn't happened yet
+            messageStatus = Messages.MintNotLive;
+            warningMessage = MINT_BUTTON_NOT_LIVE_MESSAGE;
+          } else {
+            // whitelist has started
+            if( startTime && startTime <= today ) {
+              console.log("public mint started")
+              // public mint has started... therefore WL info doesn't matter any more
+              messageStatus = Messages.MintLive
+              warningMessage = undefined;
+            } else if (whitelistMints <= 0) {
+              console.log("you have no more wl mints")
+              // public mint hasn't started, but no more whitelist mints remaining for this
+              warningMessage = MINT_BUTTON_NOT_WHITELISTED_MESSAGE;
+              messageStatus = Messages.NotWhiteListed;
+            } else {
+              console.log("public not live")
+              // whitelist mint has started, public mint has not started
+              messageStatus = Messages.MintLive;
+              warningMessage = undefined;
+            }
+          }
         }
+      } else {
+        console.log('Wallet disconnected?')
+        // not sold out, but userAddress not defined
+        messageStatus = Messages.WalletDisconnected;
+        warningMessage = WALLET_DISCONNECTED_MESSAGE;
       }
-    } else {
-      // not sold out, but userAddress not defined
-      messageStatus = Messages.WalletDisconnected;
-      warningMessage = "Wallet not connected";
     }
 
     this.setState({
