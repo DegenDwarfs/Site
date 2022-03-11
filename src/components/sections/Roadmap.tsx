@@ -30,7 +30,7 @@ const phases: PhaseProps[] = [
   {
     phase: 4,
     tasks: [
-      "Token Launch (Degen Dollar)",
+      "degen dollar index",
       "Dwarf Arena"
     ]
   },

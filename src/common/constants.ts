@@ -1,7 +1,7 @@
 // import headerIcon from "../resources/images/logos/degen-dwarfs.png";
 import headerIcon from "../resources/logos/degen-dwarfs.png";
 
-export const GITBOOK_URL  = "https://twistedtech.gitbook.io/bubonic-bastards/";
+export const GITBOOK_URL  = "https://degendwarfs.gitbook.io/degen-dwarfs/";
 export const TWITTER_URL = "https://twitter.com/DegenDwarfs";
 export const DISCORD_URL = "https://discord.gg/zGbXehFWAZ";
 

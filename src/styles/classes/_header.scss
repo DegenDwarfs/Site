@@ -27,9 +27,22 @@
   justify-content: space-between;
 
   .social-media-links {
-    width: 20%;
     display: flex;
     justify-content: space-evenly;
+  
+      a {
+        padding: 0 1rem;
+        font-size: 2.5rem;
+      }
+  
+      @media (max-width: $mediumScreen) {
+        font-size: 1rem;
+  
+        a {
+          padding: 0 0.25rem;
+          font-size: 2rem;
+        }
+      }
   }
 
   &.right {
@@ -137,4 +150,8 @@
 
 .flair-img.right {
   transform: scaleX(-1);
+}
+
+.gitbook-logo-img {
+  filter: invert(25%) sepia(19%) saturate(1591%) hue-rotate(341deg) brightness(97%) contrast(84%);
 }

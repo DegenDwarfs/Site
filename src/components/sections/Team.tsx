@@ -47,7 +47,7 @@ const teammates: iMate[] = [
     title: "0xBirds",
   }, { 
     image: atarev, 
-    title: "Atrarev",
+    title: "Atarev",
   }
 ];
 

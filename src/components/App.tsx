@@ -6,6 +6,7 @@ import { DappContextProvider } from "../contexts/DappContext";
 import Story from "./sections/Story";
 import Roadmap from "./sections/Roadmap";
 import Team from "./sections/Team";
+import { Footer } from "./composites/Footer";
 
 export function App(): React.ReactElement {
   const storyRef = React.useRef<HTMLDivElement>(null);
@@ -32,6 +33,7 @@ export function App(): React.ReactElement {
       <Story ref={refMap.get("story")}/>
       <Roadmap ref={refMap.get("roadmap")}/>
       <Team ref={refMap.get("team")}/>
+      <Footer />
     </DappContextProvider>
   )
 }

@@ -2,7 +2,9 @@ import React from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faDiscord, faTwitter } from "@fortawesome/free-brands-svg-icons";
 import { IconProp } from "@fortawesome/fontawesome-svg-core";
-import { DISCORD_URL, TWITTER_URL } from "../../common/constants";
+import { DISCORD_URL, GITBOOK_URL, TWITTER_URL } from "../../common/constants";
+
+import GITBOOK_LOGO from "../../resources/logos/gitbook.svg";
 
 export function Socials(): React.ReactElement {
   return(
@@ -20,6 +22,17 @@ export function Socials(): React.ReactElement {
         href={ DISCORD_URL }
       >
         <FontAwesomeIcon icon={faDiscord as IconProp} />
+      </a>
+      <a
+        target="_blank"
+        rel="noopener noreferrer"
+        href={ GITBOOK_URL }
+        >
+        <img 
+          className="gitbook-logo-img"
+          src={GITBOOK_LOGO} 
+          alt="Gitbook Logo"
+        />
       </a>
     </div>
   )
