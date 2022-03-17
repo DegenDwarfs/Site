@@ -27,10 +27,14 @@
   justify-content: space-between;
 
   .social-media-links {
+    height: 8vh;
     display: flex;
     justify-content: space-evenly;
   
       a {
+        display: flex;
+        margin-top: auto;
+        margin-bottom: auto;
         padding: 0 1rem;
         font-size: 2.5rem;
       }
@@ -153,5 +157,10 @@
 }
 
 .gitbook-logo-img {
-  filter: invert(25%) sepia(19%) saturate(1591%) hue-rotate(341deg) brightness(97%) contrast(84%);
+  filter: brightness(0) saturate(100%) invert(84%) sepia(65%) saturate(824%) hue-rotate(315deg) brightness(90%) contrast(91%);
+}
+
+.nft-calendar-logo-img {
+  height: 5vh;
+  filter: invert(84%) sepia(65%) saturate(824%) hue-rotate(315deg) brightness(90%) contrast(91%);
 }
