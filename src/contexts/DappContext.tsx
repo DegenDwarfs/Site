@@ -333,67 +333,51 @@ export class DappContextProvider extends Component<unknown, iDappState> {
         maxSupply = parseFloat(await this._contract.maxSupply());
         startTime = new Date(parseFloat(await this._contract.mintStart())* 1000);
         wlStartTime = new Date(parseFloat(await this._contract.whitelistStart())* 1000);
+        mintDiscount = parseFloat(Web3.utils.fromWei((await this._contract._discount(userAddress)).toString()));
+        whitelistMints = parseInt( await this._contract._whitelist(userAddress));
       } catch (err) {
         console.error("Error retrieving contract data. Contract might not be deployed. Error:\n", err)
         // this is error when metamask locked
         // Error: unknown account #0 (operation="getAddress", code=UNSUPPORTED_OPERATION, version=providers/5.5.0)
-        messageStatus = Messages.ContractError
-        warningMessage = "Error Connecting to contract."
+        messageStatus = Messages.ContractError;
+        warningMessage = "Error Connecting to contract.";
+
         this.setState({ 
           errorMessage: warningMessage,
-          warningMessage,
-          messageStatus,
-          startTime,
-          wlStartTime,
-          whitelistMints
         });
       }
 
-      if( userAddress ) {
-        try {
-          mintDiscount = parseFloat(Web3.utils.fromWei((await this._contract._discount(userAddress)).toString()));
-          whitelistMints = parseInt( await this._contract._whitelist(userAddress));
-        } catch (err) {
-          console.warn("Get discounts/shortlist failed with error:\n", err);
-        }
-      } else if(messageStatus !== Messages.ContractError) {
+      if ( !userAddress ) {
+        // userAddress not defined
+        messageStatus = Messages.WalletDisconnected;
+        warningMessage = WALLET_DISCONNECTED_MESSAGE;
+      }
+
+      if( messageStatus !== Messages.ContractError && messageStatus !== Messages.WalletDisconnected) {
         if (maxSupply - totalMinted <= 0) {
-        console.log("sold out?")
-        // mint sold out
-        messageStatus = Messages.MintSoldOut;
-        warningMessage = MINT_BUTTON_SOLD_OUT_MESSAGE;
-        } else if ( userAddress ) {
-          console.log('userAddress defined')
-          if( wlStartTime && wlStartTime >= today){
-            console.log("wl not live")
+          // mint sold out
+          messageStatus = Messages.MintSoldOut;
+          warningMessage = MINT_BUTTON_SOLD_OUT_MESSAGE;
+        } else if( wlStartTime && wlStartTime >= today){
             // whitelist is defined, but hasn't happened yet
             messageStatus = Messages.MintNotLive;
             warningMessage = MINT_BUTTON_NOT_LIVE_MESSAGE;
+        } else {
+          // whitelist has started
+          if( startTime && startTime <= today ) {
+            // public mint has started... therefore WL info doesn't matter any more
+            messageStatus = Messages.MintLive
+            warningMessage = undefined;
+          } else if (whitelistMints <= 0) {
+            // public mint hasn't started, but no more whitelist mints remaining for this user
+            warningMessage = MINT_BUTTON_NOT_WHITELISTED_MESSAGE;
+            messageStatus = Messages.NotWhiteListed;
           } else {
-            // whitelist has started
-            if( startTime && startTime <= today ) {
-              console.log("public mint started")
-              // public mint has started... therefore WL info doesn't matter any more
-              messageStatus = Messages.MintLive
-              warningMessage = undefined;
-            } else if (whitelistMints <= 0) {
-              console.log("you have no more wl mints")
-              // public mint hasn't started, but no more whitelist mints remaining for this
-              warningMessage = MINT_BUTTON_NOT_WHITELISTED_MESSAGE;
-              messageStatus = Messages.NotWhiteListed;
-            } else {
-              console.log("public not live")
-              // whitelist mint has started, public mint has not started
-              messageStatus = Messages.MintLive;
-              warningMessage = undefined;
-            }
+            // whitelist mint has started, public mint has not started
+            messageStatus = Messages.MintLive;
+            warningMessage = undefined;
           }
         }
-      } else {
-        console.log('Wallet disconnected?')
-        // not sold out, but userAddress not defined
-        messageStatus = Messages.WalletDisconnected;
-        warningMessage = WALLET_DISCONNECTED_MESSAGE;
       }
     }
 
@@ -431,7 +415,7 @@ export class DappContextProvider extends Component<unknown, iDappState> {
       this._claimError("Error minting")
     }
     else {
-      const mintCost = mintQuantity*parseFloat(Web3.utils.toWei(mintPrice.toString(), 'ether')) ;
+      const mintCost = mintQuantity * mintPrice;
 
       try{
         await this._contract.claim(mintQuantity, { value: mintCost.toString() });
@@ -440,7 +424,9 @@ export class DappContextProvider extends Component<unknown, iDappState> {
         this._claimError(err)
       }
     }
+
     this.setState({ mintSubmit: false });
+
     setTimeout( () => {
       this._getTokenData();
     }, 10000);
