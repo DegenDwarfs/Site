@@ -2,10 +2,11 @@ import React from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faDiscord, faTwitter } from "@fortawesome/free-brands-svg-icons";
 import { IconProp } from "@fortawesome/fontawesome-svg-core";
-import { DISCORD_URL, GITBOOK_URL, TWITTER_URL } from "../../common/constants";
+import { DISCORD_URL, GITBOOK_URL, OPENSEA_URL, TWITTER_URL  } from "../../common/constants";
 
 import NFTCalendar from "../../resources/logos/nftcalendar-logo.svg";
 import GITBOOK_LOGO from "../../resources/logos/gitbook.svg";
+import OPENSEA_LOGO from "../../resources/logos/opensea-logo.svg";
 
 export function Socials(): React.ReactElement {
   return(
@@ -23,6 +24,17 @@ export function Socials(): React.ReactElement {
         href={ DISCORD_URL }
       >
         <FontAwesomeIcon icon={faDiscord as IconProp} />
+      </a>
+      <a
+        target="_blank"
+        rel="noopener noreferrer"
+        href={ OPENSEA_URL }
+        >
+        <img 
+          className="opensea-logo-img"
+          src={OPENSEA_LOGO} 
+          alt="Opensea Logo"
+        />
       </a>
       <a
         target="_blank"

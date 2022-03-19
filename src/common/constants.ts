@@ -4,6 +4,7 @@ import headerIcon from "../resources/logos/degen-dwarfs.png";
 export const GITBOOK_URL  = "https://degendwarfs.gitbook.io/degen-dwarfs/";
 export const TWITTER_URL = "https://twitter.com/DegenDwarfs";
 export const DISCORD_URL = "https://discord.gg/zGbXehFWAZ";
+export const OPENSEA_URL = "https://opensea.io/collection/degendwarfs";
 
 import MARKETPLACE_LOGO from "../resources/logos/gitbook.svg";
 export const MARKETPLACE_URL = "https://nftkey.app/ftm";

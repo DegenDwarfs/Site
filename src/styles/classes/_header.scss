@@ -156,11 +156,13 @@
   transform: scaleX(-1);
 }
 
-.gitbook-logo-img {
-  filter: brightness(0) saturate(100%) invert(84%) sepia(65%) saturate(824%) hue-rotate(315deg) brightness(90%) contrast(91%);
-}
-
 .nft-calendar-logo-img {
   height: 5vh;
   filter: invert(84%) sepia(65%) saturate(824%) hue-rotate(315deg) brightness(90%) contrast(91%);
+}
+
+.opensea-logo-img,
+.gitbook-logo-img {
+  height: 4vh;
+  filter: brightness(0) saturate(100%) invert(84%) sepia(65%) saturate(824%) hue-rotate(315deg) brightness(90%) contrast(91%);
 }
