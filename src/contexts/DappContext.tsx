@@ -415,7 +415,7 @@ export class DappContextProvider extends Component<unknown, iDappState> {
       this._claimError("Error minting")
     }
     else {
-      const mintCost = mintQuantity * mintPrice;
+      const mintCost = mintQuantity * parseFloat(Web3.utils.toWei(mintPrice.toString(), 'ether')) ;
 
       try{
         await this._contract.claim(mintQuantity, { value: mintCost.toString() });
