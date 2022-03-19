@@ -329,7 +329,7 @@ export class DappContextProvider extends Component<unknown, iDappState> {
     if( this._contract !== undefined ){
       try {  
         mintPrice = parseFloat(Web3.utils.fromWei((await this._contract.mintPrice()).toString()));
-        totalMinted = parseFloat( await this._contract._tokenIds());
+        totalMinted = parseFloat( await this._contract.totalSupply());
         maxSupply = parseFloat(await this._contract.maxSupply());
         startTime = new Date(parseFloat(await this._contract.mintStart())* 1000);
         wlStartTime = new Date(parseFloat(await this._contract.whitelistStart())* 1000);
