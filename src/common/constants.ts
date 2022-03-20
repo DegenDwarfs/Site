@@ -1,6 +1,9 @@
 // import headerIcon from "../resources/images/logos/degen-dwarfs.png";
 import headerIcon from "../resources/logos/degen-dwarfs.png";
 
+import { CONTRACT_ADDRESS } from "./configs";
+
+export const ETHERSCAN_URL  = `https://etherscan.io/address/${CONTRACT_ADDRESS}`;
 export const GITBOOK_URL  = "https://degendwarfs.gitbook.io/degen-dwarfs/";
 export const TWITTER_URL = "https://twitter.com/DegenDwarfs";
 export const DISCORD_URL = "https://discord.gg/zGbXehFWAZ";
