@@ -14,7 +14,7 @@ export const MARKETPLACE_URL = "https://nftkey.app/ftm";
 
 import CRYPTO_CURRENCY_SYMBOL from "../resources/logos/eth-logo.svg";
 
-export const MINT_FORM_TITLE = "Delve with the Dwarves!";
+export const MINT_FORM_TITLE = "Delve with the Dwarfs!";
 
 export const MINT_QUANTITY_MIN = 1;
 export const MINT_QUANTITY_MAX = 10;
