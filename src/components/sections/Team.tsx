@@ -4,15 +4,13 @@ import { SectionHeader } from "../composites/SectionHeader";
 
 import stinky from "../../resources/images/Team/SuperStinky.gif";
 import dreadPirateDb from "../../resources/images/Team/DreadPirateDroolBeard.png";
-import felix from "../../resources/images/Team/0xFelix.png";
 import arti from "../../resources/images/Team/Arti.png";
 import atarev from "../../resources/images/Team/Atarev.png";
 import bdb from "../../resources/images/Team/BDB.png";
-import biddls from "../../resources/images/Team/Biddls.png";
-import birds from "../../resources/images/Team/Birds.png";
 import koala from "../../resources/images/Team/Koala.png";
 import senzor from "../../resources/images/Team/Senzor.png";
 import uns3r from "../../resources/images/Team/Uns3r.png";
+import teufel from "../../resources/images/Team/teufel.jpg";
 
 const teammates: iMate[] = [
   {
@@ -34,20 +32,14 @@ const teammates: iMate[] = [
     image: koala, 
     title: "Ov3rkoalified",
   }, { 
-    image: biddls, 
-    title: "Biddls",
-  }, { 
     image: uns3r, 
     title: "Uns3r",
   }, { 
-    image: felix, 
-    title: "0xFelix",
-  }, { 
-    image: birds, 
-    title: "0xBirds",
-  }, { 
     image: atarev, 
     title: "Atarev",
+  }, { 
+    image: teufel, 
+    title: "Teufel",
   }
 ];
 
