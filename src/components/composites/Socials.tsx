@@ -4,7 +4,6 @@ import { faDiscord, faTwitter } from "@fortawesome/free-brands-svg-icons";
 import { IconProp } from "@fortawesome/fontawesome-svg-core";
 import { DISCORD_URL, ETHERSCAN_URL, GITBOOK_URL, OPENSEA_URL, TWITTER_URL  } from "../../common/constants";
 
-import NFTCalendar from "../../resources/logos/nftcalendar-logo.svg";
 import GITBOOK_LOGO from "../../resources/logos/gitbook.svg";
 import OPENSEA_LOGO from "../../resources/logos/opensea-logo.svg";
 import ETHERSCAN_LOGO from "../../resources/logos/etherscan-logo.svg";
@@ -62,18 +61,6 @@ export function Socials(): React.ReactElement {
           className="gitbook-logo-img"
           src={GITBOOK_LOGO} 
           alt="Gitbook Logo"
-        />
-      </a>
-      <a
-        target="_blank"
-        rel="noopener noreferrer"
-        href={ "https://nftcalendar.io/" }
-        title="NFT Calendar"
-        >
-        <img 
-          className="nft-calendar-logo-img"
-          src={NFTCalendar} 
-          alt="NFT Calendar Logo"
         />
       </a>
     </div>
