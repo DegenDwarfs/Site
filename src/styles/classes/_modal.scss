@@ -85,6 +85,10 @@
     padding-top: 1rem;
     flex-direction: row;
     justify-content: center;
+
+    &.discount {
+      flex-direction: column;
+    }
   }
 
   .input-wrapper {

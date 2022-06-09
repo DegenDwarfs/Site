@@ -10,7 +10,7 @@ import bdb from "../../resources/images/Team/BDB.png";
 import koala from "../../resources/images/Team/Koala.png";
 import senzor from "../../resources/images/Team/Senzor.png";
 import uns3r from "../../resources/images/Team/Uns3r.png";
-import teufel from "../../resources/images/Team/teufel.jpg";
+import teufel from "../../resources/images/Team/Teufel.jpg";
 
 const teammates: iMate[] = [
   {

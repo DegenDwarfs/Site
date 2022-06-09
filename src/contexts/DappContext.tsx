@@ -398,7 +398,7 @@ export class DappContextProvider extends Component<unknown, iDappState> {
     const { mintDiscount, mintPrice } = this.state;
 
     try{
-      const mintCost = Web3.utils.toWei((mintPrice - (mintDiscount*mintPrice)).toString(), 'ether');
+      const mintCost = Web3.utils.toWei(Number((mintPrice - (mintDiscount*mintPrice)).toFixed(5)).toString(), 'ether');
       await this._contract.discount({ value: mintCost });
       this._claimSuccess();
     } catch (err){
