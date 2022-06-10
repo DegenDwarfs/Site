@@ -8,6 +8,7 @@ export const GITBOOK_URL  = "https://degendwarfs.gitbook.io/degen-dwarfs/";
 export const TWITTER_URL = "https://twitter.com/DegenDwarfs";
 export const DISCORD_URL = "https://discord.gg/zGbXehFWAZ";
 export const OPENSEA_URL = "https://opensea.io/collection/degendwarfs";
+export const LOOKSRARE_URL = "https://looksrare.org/collections/0x9091C144218D3Ab99C716833404B74A87aea4c74?queryID=981514fb7c13ab893c9b253e5241ff17&queryIndex=prod_tokens";
 
 import MARKETPLACE_LOGO from "../resources/logos/gitbook.svg";
 export const MARKETPLACE_URL = "https://nftkey.app/ftm";
