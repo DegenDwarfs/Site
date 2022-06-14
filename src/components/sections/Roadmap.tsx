@@ -8,32 +8,25 @@ const phases: PhaseProps[] = [
     tasks: [
       "Guild Creation",
       "Shortlist and Public Mint",
-      "Admire the art",
+      "Community Art Collection",
       "Shitcoin Degeneracy"
     ]
   },
   {
     phase: 2,
     tasks: [
-      "Shitcoin chat becomes Dwarf only",
-      "Degen treasury vote",
-      "Partnership Development",
+      "Dwarf only channels",
+      "Treasury proposal",
+      "Education Sessions",
     ]
   },
   {
     phase: 3,
     tasks: [
-      "Tokenomics and NFT utility development",
       "Dwarf Upgrades",
+      "Future DeFi or NFT Product",
     ]
-  },
-  {
-    phase: 4,
-    tasks: [
-      "Degen Dollar Index",
-      "Dwarf Arena"
-    ]
-  },
+  }
 ]
 
 const Roadmap = (_props: unknown, ref: React.LegacyRef<HTMLDivElement> | undefined): React.ReactElement  => (
@@ -44,7 +37,6 @@ const Roadmap = (_props: unknown, ref: React.LegacyRef<HTMLDivElement> | undefin
     <div className="horizontal-div1"/> 
     <div className="horizontal-div2"/> 
     <div className="horizontal-div3"/> 
-    <div className="horizontal-div4"/> 
   </div>
 )
 

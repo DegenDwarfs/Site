@@ -1,6 +1,6 @@
 {
   "name": "degen-dwarfs",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "homepage": "/",
   "scripts": {
@@ -21,7 +21,7 @@
     "build:old": "react-scripts build",
     "build:linux": "GENERATE_SOURCEMAP=false react-scripts build",
     "build:windows": "set \"GENERATE_SOURCEMAP=false\" && react-scripts build",
-  
+
     "lint": "eslint . --ext .ts,.tsx",
     "lint:fix": "npm run lint --fix",
     "stylelint": "npx stylelint **/*.scss",
@@ -58,6 +58,7 @@
     "react-flip-clock-count-down": "^1.0.1",
     "react-modal": "^3.14.4",
     "react-scripts": "4.0.3",
+    "react-simple-image-slider": "^2.4.1",
     "react-table": "^7.7.0",
     "web3": "^1.6.0"
   },

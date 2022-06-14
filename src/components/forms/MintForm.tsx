@@ -45,10 +45,10 @@ export function MintForm(props: iFormControls): React.ReactElement {
     return 0;
   }
 
-  function onSubmit(isFreeClaim: boolean, event: React.FormEvent): void {
+  function onSubmit(isDiscountClaim: boolean, event: React.FormEvent): void {
     event.preventDefault();
     props.setShowForm(false);
-    setMintSubmit(true, isFreeClaim);
+    setMintSubmit(true, isDiscountClaim);
   }
 
   function onCancel(): void {
@@ -60,10 +60,10 @@ export function MintForm(props: iFormControls): React.ReactElement {
   function renderDiscount(): React.ReactElement {
     if( mintDiscount > 0 ){
       return (
-        <div className="row">
-          <div className="claim-free message"> You have a {mintDiscount*100}% discount: </div>
+        <div className="discount row">
+          <div className="claim-discount message"> You have a {mintDiscount*100}% discount: </div>
           <button
-            className={"claim-free"}
+            className={"claim-discount"}
             onClick={(e): void => onSubmit(true, e) }
             disabled={ mintDiscount <= 0 }
             >
